@@ -349,6 +349,9 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   background:var(--hair);border-radius:var(--md-sys-shape-corner-full);padding:.18em .76em;animation:pop .5s backwards}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
 .roll.sm{flex:none}
+/* 기부자 명단처럼 이름만 있는 장은 칩을 크게, 가운데로 */
+.roll.lg{flex:1;justify-content:center;gap:clamp(8px,1.6vmin,18px)}
+.roll.lg b,.names .roll.lg b{font-size:clamp(18px,4.4vmin,46px);padding:.2em .8em}
 /* 아직 받지 못한 값 자리 */
 .tbd{font-weight:900;border-radius:var(--md-sys-shape-corner-extra-small);box-shadow:0 0 0 .12em color-mix(in srgb, var(--on) 14%, transparent);
   background:color-mix(in srgb, var(--on) 14%, transparent);color:var(--on)}
@@ -1119,15 +1122,15 @@ const CAL = [
 /* ── 챌린지 탭 : GSRC 누적거리 챌린지 시트 ──
    3월부터 11월까지 2주씩 아홉 번. 1월·12월 탭은 빈 양식이라 뺐다(2월 탭은 없다).
    성공은 그 회차 누적거리가 목표거리 이상인 칸. 시트의 달성여부 표기와 같다 */
-const CH_MON = [[3,820.02,12,9],[4,1203.38,18,16],[5,1398.07,18,15],[6,1792.76,23,18],[7,1484.98,18,13],
-                [8,2081.49,23,17],[9,1736.12,19,16],[10,809.34,15,7],[11,1149.18,16,9]];   // [월, km 합, 참가, 성공]
+const CH_MON = [[3,677.11,12,9],[4,1126.57,18,16],[5,1261.61,18,15],[6,1587.0,23,18],[7,1135.49,18,13],
+                [8,1857.63,23,17],[9,1579.28,19,16],[10,627.36,15,7],[11,832.74,16,9]];   // [월, 성공 회차 km 합, 참가, 성공]
 const CH_KM = CH_MON.reduce((a,m) => a + m[1], 0);
 const CH_TRY = CH_MON.reduce((a,m) => a + m[2], 0), CH_WIN = CH_MON.reduce((a,m) => a + m[3], 0);
 const CH_PPL = 59;            // 한 번이라도 참가한 사람
 const CH_FINE = 420000;       // 회차별 총벌금 합. 실패 42번 × 만 원
 const CH_BONUS = [10, 11429]; // 1인 배당금이 가장 컸던 회차
-const CH_TOP = [['정현호',962.4,9,9],['김영식',920.4,9,9],['이재형',765.0,9,6],
-                ['김명언',756.5,5,4],['박창균',660.6,5,5],['하희연',574.3,8,8]];   // [이름, 누적 km, 참가, 성공]
+const CH_TOP = [['정현호',962.39,9,9],['김영식',920.38,9,9],['박창균',660.58,5,5],
+                ['김명언',639.52,5,4],['이재형',579.0,9,6],['하희연',574.29,8,8]];   // 성공 회차 거리만   // [이름, 누적 km, 참가, 성공]
 const CH_RATE = [['오수호',8,96,50],['김명언',6,212.62,125],['최재은',5,46.15,30],
                  ['김지혜',4,76.62,50],['임소연',4,96.99,65]];                     // [이름, 월, km, 목표]
 const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전 회차'],['정현호',9,'3월부터 11월까지 전 회차'],
@@ -1138,13 +1141,11 @@ const CH_ALL9 = ['김영식','정현호','이재형'];
 const SRC3 = `출처 / GSRC 누적거리 챌린지 ${YEAR} / 3월~11월, 총 9회차`;
 /* 챌린지 기부. NOE 가 보낸 기부 표(data/challenge-donation.csv)에서 옮겼다. 금액 내림차순.
    표 캡처가 박창균 줄에서 잘려 있어 그 아래 사람은 아직 없다 */
-const CH_DONATE = [['한태호',41070,3],['김다년',35705,3],['전희경',25395,2],['양수민',25395,2],['이성윤',21420,1],
-  ['유혜은',13520,1],['최재은',13155,5],['김보근',12600,1],['김지혜',8048,4],['안지은',6470,3],
-  ['하희연',6173,3],['정현호',6173,3],['오수호',5610,2],['박창균',5505,2]];        // [이름, 금액(원), 횟수]
+const CH_DONATE = [['한태호',41070,3],['김다년',35705,3],['전희경',25395,2],['양수민',25395,2],['이성윤',21420,1],['유혜은',13520,1],['최재은',13155,5],['김보근',12600,1],['김지혜',8048,4],['안지은',6470,3],['하희연',6173,3],['정현호',6173,3],['오수호',5610,2],['박창균',5505,2],['임소연',4713,2],['김명언',4670,2],['이경민',3630,1],['김영식',3333,1],['손진',3333,1],['서형관',3333,1],['정준구',3280,2],['장지현',2985,2],['홍지민',2400,1],['공지현',2400,1],['곽륜아',2400,1],['임효정',2400,1],['최보람',1875,1],['이재형',1730,1],['최지웅',1660,1],['조호현',1380,1],['하늘이',1110,1],['전재철',1110,1]];        // [이름, 금액(원), 횟수]
 /* 아직 받지 못한 값. 채우면 장이 알아서 바뀐다 */
 const CH_DONATE_TOTAL = 274255; // 총 기부금(원). NOE 2026-12-04
 const CH_DONOR_N = 33;          // 기부해 주신 분 수. NOE 2026-12-04
-const CH_DONORS = [];           // 기부해 주신 분들 이름(가나다순으로 정렬해 보여준다). 아직 못 받음
+const CH_DONORS = CH_DONATE.map(d => d[0]);   // 기부해 주신 분들. 가나다순으로 정렬해 보여준다. 33명 중 1명(274원)은 아직 못 받음
 /* 3위와 같은 값이면 함께 올린다 */
 const top3 = (list, key) => { const s = list.slice().sort((a,b) => key(b) - key(a)); const cut = key(s[Math.min(2, s.length-1)]); return s.filter(x => key(x) >= cut); };
 const DON_AMT = top3(CH_DONATE, x => x[1]), DON_CNT = top3(CH_DONATE, x => x[2]);
@@ -1161,8 +1162,8 @@ const CH = [
 
   say('01','챌린지 거리',
       `${CH_MON.length}번의 챌린지에서 총 ${num(Math.round(CH_KM),'km')}를 달렸습니다.`,
-      `3월부터 11월까지, 2주씩 진행한 누적거리 챌린지의 총거리입니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
-      SRC3,
+      `3월부터 11월까지, 2주씩 진행한 누적거리 챌린지에서 목표를 달성한 회차의 총거리입니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
+      SRC3 + ' / 목표를 달성한 회차만 합산',
       [[CH_MON.length,'회','챌린지'],[CH_PPL,'명','참가한 크루원'],[CH_TRY,'번','도전']]),
 
   say('02','달성',
@@ -1175,13 +1176,17 @@ const CH = [
      ${head('회차별 누적 거리', `8월에 ${fmt(Math.round(CH_MON[5][1]))}km로 가장 많은 거리를 달렸습니다. 성공률이 가장 낮았던 회차는 10월로, ${pct(CH_MON[7][3],CH_MON[7][2])}%를 기록했습니다.`, '총 ' + fmt(Math.round(CH_KM)) + 'km')}
      <div class="body">${cols(CH_MON.map(([m,km]) => [m + '월', Math.round(km)]), 'km')}</div>`),
 
+  card('회차별 참여', `
+     ${head('회차별 참여자', `6월과 8월에 ${Math.max(...CH_MON.map(m => m[2]))}명으로 가장 많은 크루원이 참여했습니다. 회차마다 평균 ${Math.round(CH_TRY/CH_MON.length)}명이 함께했습니다.`, '연 ' + CH_TRY + '명')}
+     <div class="body">${cols(CH_MON.map(([m,,p]) => [m + '월', p]), '명')}</div>`),
+
   card('챌린지 누적', `
-     ${head('챌린지 누적 거리가 가장 긴 크루원', '아홉 번의 챌린지에서 각 크루원이 달린 거리를 모두 합산했습니다.', 'TOP ' + CH_TOP.length)}
-     <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',n,`${p}회 참가 · ${w}회 성공`,''], true)}</div>`),
+     ${head('챌린지 누적 거리가 가장 긴 크루원', '아홉 번의 챌린지에서 각 크루원이 목표를 달성한 회차의 거리를 모두 합산했습니다.', 'TOP ' + CH_TOP.length)}
+     <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',`${n}<u>${p}회 참여</u>`,`${w}회 성공`,''], true)}</div>`),
 
   card('최고 달성률', `
      ${head('목표를 가장 크게 넘어선 기록', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
-     <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',n,`${m}월 · ${km}km · 목표 ${g}km`,''], true)}</div>`),
+     <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',`${n}<u>${km}/${g}km</u>`,`${m}월 챌린지`,''], true)}</div>`),
 
   card('무패', `
      ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모든 회차에서 목표를 달성한 크루원입니다. 아홉 번 모두 참가한 개근자는 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
@@ -1191,7 +1196,7 @@ const CH = [
       CH_DONATE_TOTAL ? `챌린지에서 모인 기부금은 총 ${num(CH_DONATE_TOTAL,'원')}입니다.` : `챌린지에서 모인 기부금은 현재 ${TBD}.`,
       `돌려받을 참가비와 배당금을 그대로 기부한 크루원들도 있었습니다. 가장 많은 금액을 기부한 사람은 ${DON_AMT[0][0]}(${fmt(DON_AMT[0][1])}원), 가장 자주 기부한 사람은 ${DON_CNT[0][0]}(${DON_CNT[0][2]}회)입니다.`,
       SRC3 + ' / 챌린지 기부 기록',
-      [[CH_DONATE_TOTAL ? fmt(CH_DONATE_TOTAL) : '—','원','총 기부금'],[CH_DONOR_N || CH_DONORS.length || '—','명','기부 참여자'],[fmt(DON_AMT[0][1]),'원',`최고 기부 금액 / ${DON_AMT[0][0]}`]]),
+      [[CH_DONATE_TOTAL ? fmt(CH_DONATE_TOTAL) : '—','원','총 기부금'],[CH_DONOR_N || CH_DONORS.length || '—','명','기부 참여자'],[fmt(DON_AMT[0][1]),'원',`최다 기부 / ${DON_AMT[0][0]}`]]),
 
   card('기부 금액', `
      ${head('가장 많이 기부한 크루원', '누적 기부 금액이 많은 순으로 정리했습니다. 같은 금액은 공동 순위로 표기했습니다.', 'TOP 3')}
@@ -1205,7 +1210,7 @@ const CH = [
      ${head('기부해 주신 분들', CH_DONORS.length ? `챌린지 기부에 함께해 주신 ${CH_DONORS.length}명입니다. 가나다순입니다.` : '기부자 명단은 집계 중입니다.', (CH_DONORS.length || CH_DONOR_N) + '명')}
      <div class="body names">
        ${CH_DONORS.length
-         ? `<div class="roll">${CH_DONORS.slice().sort(ko).map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>`
+         ? `<div class="roll lg">${CH_DONORS.slice().sort(ko).map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>`
          : `<p class="tbd-box">명단이 들어갈 자리입니다</p>`}
      </div>`),
 
@@ -1226,8 +1231,8 @@ const DECKS = {
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
               '\u{1F3C1}','\u{1F389}']},
   /* 챌린지 탭. 표지는 다른 두 탭의 표지·탭 활성색과 겹치지 않는 민트 */
-  ch:{slides:CH, hues:[5,1,6,0,4,3,1,5,2,6,0,2],
-      stick:['\u{1F48E}','\u{1F6E3}\uFE0F','✅','\u{1F4CA}','\u{1F3C3}','\u{1F680}','\u{1F6E1}\uFE0F',
+  ch:{slides:CH, hues:[5,1,6,0,4,2,3,1,5,2,6,0,2],
+      stick:['\u{1F48E}','\u{1F6E3}\uFE0F','✅','\u{1F4CA}','\u{1F465}','\u{1F3C3}','\u{1F680}','\u{1F6E1}\uFE0F',
              '\u{1F91D}','\u{1F4B8}','\u{1F501}','\u{1F48C}','\u{1F389}']}
 };
 const track = document.getElementById('track');
