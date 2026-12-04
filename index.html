@@ -226,11 +226,10 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nm small{display:block;font-weight:500;letter-spacing:0;color:var(--soft);
   font-size:max(11px,calc(var(--h) * .18));margin-top:.22em}
-.nm .sub3{display:table;font-style:normal;font-family:var(--disp);font-weight:700;letter-spacing:.04em;
-  margin-top:.35em;padding:.18em .7em;border-radius:var(--md-sys-shape-corner-full);
-  background:var(--on);color:var(--card);font-size:max(11px,calc(var(--h) * .17));white-space:nowrap}
-.nm .sub3 b{font-weight:600;margin-left:.3em}
-.row.one .nm .sub3{font-size:max(11px,calc(var(--h) * .15))}
+.nm .sub3{display:inline-block;font-style:normal;font-family:var(--disp);font-weight:700;letter-spacing:.04em;
+  margin-left:.4em;vertical-align:.14em;padding:.08em .6em;border-radius:var(--md-sys-shape-corner-full);
+  border:1.5px solid currentColor;color:var(--on);font-size:max(11px,calc(var(--h) * .22));white-space:nowrap}
+.row.one .nm .sub3{font-size:max(11px,calc(var(--h) * .17))}
 .nm u{display:inline-block;text-decoration:none;margin-left:.4em;vertical-align:.14em;
   font-family:var(--disp);font-weight:600;letter-spacing:0;
   background:var(--on);color:var(--card);border-radius:var(--md-sys-shape-corner-full);padding:.08em .6em;
@@ -445,7 +444,7 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 @media (max-width:560px){
   .row{grid-template-columns:clamp(24px,6vmin,38px) 1fr auto}
   .nm small{display:none}
-  .nm .sub3,.row.one .nm .sub3{font-size:min(calc(var(--h) * .15), 3vw);letter-spacing:.02em}
+  .nm .sub3,.row.one .nm .sub3{font-size:min(calc(var(--h) * .2), 3.2vw);letter-spacing:.02em}
   /* 폰에서는 줄 높이를 따라 글자가 커지다 화면 폭을 넘는다. 폭으로도 상한을 건다.
      이름은 말줄임 없이 끝까지 보여야 한다 */
   .nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;
@@ -651,16 +650,15 @@ const chips = (v) => '<span class="big">' + [...String(v)].map((c,i) =>
   /[0-9]/.test(c) ? `<span class="ch ${i % 2 ? 'b' : 'a'}">${c}</span>` : `<span class="sep">${c}</span>`
 ).join('') + '</span>';
 const head = (t,d,c) => `<div class="hd"><h2>${t}</h2><p>${d}</p><span class="cnt">${c}</span></div>`;
-/* 싱글 구간에 오른 사람이 올해 서브3도 했으면 이름 밑에 적는다. 같은 사람이 두 구간에 다 있다 */
-const alsoSub3 = (t, n) => {
-  if (t.n !== 'SINGLE') return '';
-  const s = TIERS[0].uniq.find(e => e.name === n);
-  return s ? `<i class="sub3">SUB 3 <b>${s.time}</b></i>` : '';
+/* 아래 구간에 오른 사람이 더 위 구간 기록도 있으면, 그중 가장 높은 구간을 이름 옆 배지로 단다 */
+const topTier = (t, n) => {
+  const best = TIERS.findIndex(x => x.rows.some(([m]) => m === n));
+  return best < TIERS.indexOf(t) ? `<i class="sub3">${TIERS[best].n}</i>` : '';
 };
 const rowsOf = (t) => t.uniq.map((e,i) => `
   <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${t.uniq.length}" ${i === 0 && t.n === 'SUB 3' ? 'data-boom="1"' : ''}>
     <div class="rk">${i+1}</div>
-    <div class="nm">${e.name}${e.n > 1 ? `<u>${e.n}회</u>` : ''}<small>${YEAR} ${e.race}</small>${alsoSub3(t, e.name)}</div>
+    <div class="nm">${e.name}${e.n > 1 ? `<u>${e.n}회</u>` : ''}${topTier(t, e.name)}<small>${YEAR} ${e.race}</small></div>
     <div class="tm">${e.time}</div>
   </div>`).reverse().join('');
 
