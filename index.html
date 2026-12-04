@@ -84,9 +84,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slide.on{display:grid}
 
 /* ── 티켓 ── */
-.deckcard{position:relative;width:min(1180px,93vw);height:min(690px,calc(100vh - 150px))}
-/* 문장 한 줄짜리 장은 리캡처럼 세로로 긴 티켓이다. 16:9 로 늘리면 오른쪽이 통째로 빈다 */
-.say .deckcard,.cover .deckcard{width:min(720px,92vw);height:min(560px,calc(100vh - 166px))}
+.deckcard{position:relative;width:min(1280px,93vw);height:min(760px,calc(100vh - 140px))}
+/* 문장 장도 표 장과 같은 크기다. 작게 묶어 두면 PC 에서 글이 줄바꿈되며 아래 칸을 밀어낸다 */
+.say .deckcard,.cover .deckcard{width:min(1180px,93vw);height:min(720px,calc(100vh - 150px))}
 /* 숫자와 바로 뒤의 단위는 줄바꿈으로 떨어지면 안 된다 */
 .nw{white-space:nowrap}
 .ghost{position:absolute;inset:0;border-radius:var(--md-sys-shape-corner-extra-large-increased);background:var(--ghost);display:block}
@@ -156,19 +156,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1{margin:0;font-family:var(--body);font-weight:900;
   font-size:clamp(50px,12vmin,142px);line-height:1.02;letter-spacing:-.03em}
 .lede{margin:clamp(14px,2.8vmin,32px) 0 0;max-width:30ch;font-weight:500;
-  font-size:clamp(13px,2.1vmin,24px);line-height:1.55;color:var(--soft)}
+  font-size:clamp(13px,2.4vmin,28px);line-height:1.55;color:var(--soft)}
 .lede b{font-weight:900;color:var(--on)}
 
 /* ── 한 장에 한 문장 ── */
 .line{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.2;
-  font-size:clamp(26px,4.4vmin,62px);max-width:15ch;text-wrap:balance}
+  font-size:clamp(26px,5.6vmin,78px);max-width:17ch;text-wrap:balance}
 .line .big{margin:0 .1em}
 .line .ch,.line .sep{font-size:1.3em}
-.sub{margin:clamp(14px,2.6vmin,32px) 0 0;max-width:44ch;font-weight:500;
-  color:var(--soft);font-size:clamp(13px,1.9vmin,23px);line-height:1.6}
+.sub{margin:clamp(14px,2.6vmin,32px) 0 0;max-width:50ch;font-weight:500;
+  color:var(--soft);font-size:clamp(13px,2.3vmin,27px);line-height:1.6}
 .cite{margin:clamp(14px,2.4vmin,30px) 0 0;margin-top:auto;max-width:58ch;
   font-family:var(--disp);font-weight:500;color:var(--soft);
-  font-size:clamp(9px,1.1vmin,13px);letter-spacing:.11em;line-height:1.7}
+  font-size:clamp(9px,1.25vmin,15px);letter-spacing:.11em;line-height:1.7}
 .sub b{color:var(--on);font-weight:800}
 .sub{text-wrap:pretty}
 /* 꼭지 숫자 칸. 문장 아래에 크게 세운다 */
@@ -178,10 +178,10 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   border-radius:var(--md-sys-shape-corner-large-increased);
   background:color-mix(in srgb, var(--on) 13%, transparent)}
 .fact b{display:block;font-family:var(--disp);font-weight:700;line-height:1;letter-spacing:-.02em;
-  white-space:nowrap;font-size:clamp(30px,6vmin,64px)}
+  white-space:nowrap;font-size:clamp(30px,7.6vmin,88px)}
 .fact b small{font-size:.42em;font-weight:700;margin-left:.08em;letter-spacing:0}
-.fact span{display:block;margin-top:.5em;font-weight:600;color:var(--soft);
-  font-size:clamp(11px,1.55vmin,17px);line-height:1.35}
+.fact > span{display:block;margin-top:.5em;font-weight:600;color:var(--soft);
+  font-size:clamp(11px,1.85vmin,21px);line-height:1.35}
 /* 숫자 칸이 들어간 장은 아래쪽까지 글이 찬다. 큰 스티커는 모서리로 돌려보내고 아래 도형은 뺀다 */
 .say:has(.facts) .sticker{top:-12px;bottom:auto;right:-10px;font-size:clamp(44px,8.6vmin,100px);transform:rotate(12deg)}
 .say.on:has(.facts) .sticker{animation-name:pop2}
@@ -369,6 +369,23 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .fin-y .big{vertical-align:0}
 .slide.on .fin-k{animation:rise .55s .15s cubic-bezier(.2,.8,.3,1) backwards}
 .slide.on .fin-h{animation:land2 .8s .3s cubic-bezier(.2,1.3,.4,1) backwards}
+/* 숫자 릴. 원래 숫자(.ph)가 자리를 잡고, 띠(.sr)가 그 위를 지나 멈춘다 */
+.sl{position:relative;display:inline-block;clip-path:inset(0 -.2em)}
+span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;background:none}
+.sl .ph{visibility:hidden}
+.sr{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center}
+.sr span{display:block}
+.sl.go .sr{transform:var(--y);transition:transform var(--t) cubic-bezier(.16,.84,.24,1) var(--dl)}
+@media (prefers-reduced-motion:reduce){.sl.go .sr{transition:none}}
+.fact b small.ab{margin:0 .12em 0 0}
+.fin-n{font-size:.62em;margin-left:.08em;vertical-align:.08em}
+/* 표지 로고 */
+.logo{display:block;flex:none;align-self:flex-start;width:auto;height:clamp(30px,5.6vmin,62px);color:var(--on);
+  margin:0 0 clamp(16px,3vmin,34px)}
+.logo .lg-a{fill:#F9B200}
+.slide.on .logo{animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards}
+/* 문장 장은 위아래 여백을 같게. 출처 줄만 아래에 붙는다 */
+.say .face > .pill{margin-top:auto}
 @keyframes land2{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
 .fin-tap{margin-top:clamp(14px,2.6vmin,30px);padding:.5em 1.2em;border-radius:var(--md-sys-shape-corner-full);
   background:color-mix(in srgb, var(--on) 14%, transparent);font-weight:700;font-size:clamp(11px,1.6vmin,17px);
@@ -676,60 +693,64 @@ const finale = () => card('SEE YOU', `
      <div class="fin-c">
        <span class="pill">GSRC / SEE YOU IN ${YEAR+1}</span>
        <p class="fin-k">${YEAR} 시즌, 고맙습니다.</p>
-       <h1 class="fin-h"><span class="fin-y">${chips(YEAR+1)}</span>시즌에도<br>함께 달려요.</h1>
+       <h1 class="fin-h"><span class="fin-y">${chips(YEAR+1)}<span class="fin-n">년에도</span></span>함께 달려요.</h1>
        <span class="fin-tap">화면을 눌러 보세요 \u{1F446}</span>
      </div>
      <div class="marq" aria-hidden="true"><div>${('GSRC ✦ THANK YOU ✦ SEE YOU IN ' + (YEAR+1) + ' ✦ 함께 달려요 ✦ ').repeat(4)}</div></div>`,
   'finale');
+/* 크루 로고. 흰 부분은 카드 글자색을 따르고, 노란 점은 브랜드 색 그대로 둔다 */
+const LOGO = `<svg class="logo" viewBox="0 0 265 70" role="img" aria-label="GSRC"><g><path d="M126.03 14.6798C130.08 14.6798 133.36 11.3998 133.36 7.34977C133.36 3.29977 130.08 0.00976562 126.03 0.00976562C121.98 0.00976562 118.7 3.28977 118.7 7.33977C118.7 11.3898 121.98 14.6698 126.03 14.6698V14.6798Z" class="lg-a"/><path d="M112.59 27.12C112.59 27.12 112.53 27.12 112.5 27.12L93.25 27.36C89.76 27.34 86.93 24.5 86.93 21.01C86.93 17.52 89.78 14.66 93.28 14.66L108.56 14.12C108.66 14.12 108.75 14.13 108.85 14.13C112.9 14.13 116.18 10.85 116.18 6.8C116.18 2.75 112.9 0 108.85 0H93.28C81.69 0 72.27 9.43 72.27 21.01C72.27 32.59 81.7 42.03 93.28 42.03C93.31 42.03 93.34 42.03 93.37 42.03L112.62 41.79C115.97 41.81 118.69 44.54 118.69 47.9C118.69 51.26 115.95 54.01 112.58 54.01H102.91C98.86 54.01 95.58 57.29 95.58 61.34C95.58 65.39 98.86 68.67 102.91 68.67H112.58C124.03 68.67 133.35 59.35 133.35 47.9C133.35 36.45 124.03 27.13 112.58 27.13L112.59 27.12Z" fill="currentColor"/><path d="M81.37 68.64C85.42 68.64 88.7 65.36 88.7 61.31C88.7 57.26 85.42 53.98 81.37 53.98C77.32 53.98 74.04 57.26 74.04 61.31C74.04 65.36 77.32 68.64 81.37 68.64Z" fill="currentColor"/><path d="M102.92 54H79.83V68.47H102.92V54Z" fill="currentColor"/><path d="M192.92 24.52C192.92 11 181.92 0 168.4 0H148.78C144.72 0 141.42 3.29 141.42 7.36V61.31C141.42 65.37 144.71 68.67 148.78 68.67C152.85 68.67 156.14 65.38 156.14 61.31V14.71H168.4C173.81 14.71 178.21 19.11 178.21 24.52C178.21 29.93 173.81 34.33 168.4 34.33C164.34 34.33 161.04 37.62 161.04 41.69C161.04 45.76 164.33 49.05 168.4 49.05C181.92 49.05 192.92 38.05 192.92 24.53V24.52Z" fill="currentColor"/><path d="M189.52 69.1266C193.286 67.5967 195.098 63.3035 193.568 59.5376C192.038 55.7717 187.745 53.9591 183.979 55.4891C180.213 57.019 178.401 61.3121 179.931 65.078C181.461 68.8439 185.754 70.6565 189.52 69.1266Z" fill="currentColor"/><path d="M182.617 35.9706L169.371 42.1108L180.394 65.8902L193.64 59.75L182.617 35.9706Z" fill="currentColor"/><path d="M167.77 34.3301H150.14V49.0901H167.77V34.3301Z" fill="currentColor"/><path d="M261.45 42.2701C258 40.1401 253.47 41.2101 251.34 44.6601C247.74 50.4901 241.5 53.9701 234.66 53.9701C223.86 53.9701 215.07 45.1801 215.07 34.3801C215.07 23.5801 223.86 14.7901 234.66 14.7901C241.5 14.7901 247.74 18.2701 251.34 24.1001C253.47 27.5501 258 28.6201 261.45 26.4901C264.9 24.3601 265.97 19.8301 263.84 16.3801C257.54 6.1801 246.63 0.100098 234.66 0.100098C215.76 0.100098 200.37 15.4801 200.37 34.3901C200.37 53.3001 215.75 68.6801 234.66 68.6801C246.63 68.6801 257.54 62.5901 263.84 52.4001C265.97 48.9501 264.9 44.4201 261.45 42.2901V42.2701Z" fill="currentColor"/><path d="M26.92 34.3302C26.92 38.3902 30.21 41.6902 34.28 41.6902C38.35 41.6902 41.64 38.4002 41.64 34.3302C41.64 30.2602 38.35 26.9702 34.28 26.9702C30.21 26.9702 26.92 30.2602 26.92 34.3302Z" class="lg-a"/><path d="M57.3 33.82C53.24 33.82 49.94 37.11 49.94 41.18V46.21C46.24 51.09 40.54 53.95 34.33 53.95C23.51 53.95 14.71 45.15 14.71 34.33C14.71 23.51 23.51 14.71 34.33 14.71C41.18 14.71 47.43 18.2 51.04 24.04C53.17 27.5 57.71 28.57 61.17 26.43C64.63 24.29 65.7 19.76 63.56 16.3C57.25 6.1 46.32 0 34.33 0C15.4 0 0 15.4 0 34.33C0 53.26 15.4 68.66 34.33 68.66C40.26 68.66 45.93 67.17 50.91 64.43C52.18 66.65 54.56 68.15 57.3 68.15C61.36 68.15 64.66 64.86 64.66 60.79V41.17C64.66 37.11 61.37 33.81 57.3 33.81V33.82Z" fill="currentColor"/><path d="M62.98 33.8198H51.52C47.9025 33.8198 44.97 36.7501 44.97 40.3648C44.97 43.9795 47.9025 46.9098 51.52 46.9098H62.98C66.5975 46.9098 69.53 43.9795 69.53 40.3648C69.53 36.7501 66.5975 33.8198 62.98 33.8198Z" fill="currentColor"/></g></svg>`;
 const KNUM = ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
 const kno = (n) => KNUM[n] || n;
-const num = (n,u='') => `<span class="nw"><b data-to="${n}">${chips(0)}</b>${u}</span>`;
+const ABOUT = '<small class="ab">약</small>';   // 칸 숫자 앞에 붙이는 '약'
+const num = (n,u='') => `<span class="nw"><b>${chips(Number(n).toLocaleString('ko-KR'))}</b>${u}</span>`;
 
 /* 슬라이드. 발표 순서는 넓은 구간에서 시작해 SUB 3 으로 올라간다 */
 const HOF = [
   card(`${YEAR} 시즌`, `
+     ${LOGO}
      <span class="pill">GSRC / ${YEAR} SEASON</span>
      ${chips(YEAR)}
      <h1>명예의<br>전당</h1>
      <p class="lede">한 해 동안 우리가 함께 달린 기록을 모았습니다.</p>`, 'cover'),
 
   say('01','등재 기록',
-      `올해 ${num(ALL.length,'개')}의 완주 기록을 남겼습니다.`,
-      `${people.length}명이 ${races}개 대회에 참가했습니다. 가장 많은 인원이 함께한 대회는 ${topRace[0]}으로, ${topRace[1]}명이 출전했습니다.`,
+      `올해 ${num(ALL.length,'개')}의 완주 기록이 나왔습니다.`,
+      `${people.length}명이 ${races}개 대회에 참가했습니다. 가장 많은 크루원이 출전한 대회는 ${topRace[0]}으로, ${topRace[1]}명이 함께했습니다.`,
       SRC,
       [[people.length,'명','대회에 나간 크루원'],[races,'개','참가한 대회'],[topRace[1],'명',`최다 출전 / ${topRace[0]}`]]),
 
   say('02','누적 거리',
       `모두 합쳐 ${num(Math.round(KM),'km')}를 달렸습니다.`,
-      `서울에서 부산까지 약 ${Math.floor(KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다. 걸음으로 환산하면 약 ${steps}만 걸음입니다.`,
+      `서울과 부산을 약 ${Math.floor(KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다. 걸음으로 환산하면 약 ${steps}만 걸음입니다.`,
       `완주 기록 ${ALL.length}개 × 42.195km / 훈련 거리는 제외한 값입니다.`,
-      [[Math.floor(KM/(SEOUL_BUSAN*2)),'번','서울-부산 왕복'],[steps,'만','걸음'],[ALL.length,'개','완주 기록']]),
+      [[ABOUT+Math.floor(KM/(SEOUL_BUSAN*2)),'번','서울-부산 왕복'],[ABOUT+steps,'만','걸음'],[ALL.length,'개','완주 기록']]),
 
   say('03','누적 시간',
       `완주에 걸린 시간은 총 ${num(hours,'시간')}입니다.`,
-      `모두 합치면 약 ${days}일. ${ALL.length}번의 레이스에 쏟은 시간입니다.`,
+      `모두 더하면 약 ${days}일. ${ALL.length}번의 레이스에서 달린 시간입니다.`,
       `기록 ${ALL.length}개의 공식 기록 합계`,
-      [[days,'일','쉬지 않고 달린다면'],[ALL.length,'번','레이스']]),
+      [[ABOUT+days,'일','쉬지 않고 달린다면'],[ALL.length,'번','레이스']]),
 
   say('04','평균 페이스',
       `전체 평균 페이스는 <span class="nw">${chips(mmss(totSec/(ALL.length*FULL)))}/km</span>입니다.`,
-      `${ALL.length}개 기록을 거리와 시간 기준으로 합산해 계산했습니다. 평균 완주 시간은 ${hhmmss(Math.round(totSec/ALL.length))}입니다.`,
+      `${ALL.length}개 기록의 총 거리와 총 시간을 기준으로 계산했습니다. 평균 완주 시간은 ${hhmmss(Math.round(totSec/ALL.length))}입니다.`,
       `총 시간 ÷ 총 거리 / 기록 ${ALL.length}개 전체 기준`,
-      [[hhmmss(Math.round(totSec/ALL.length)),'','평균 완주 시간'],[ALL.length,'개','기록 전체 기준']]),
+      [[hhmmss(Math.round(totSec/ALL.length)),'','평균 완주 시간'],[ALL.length,'개','집계한 기록']]),
 
   say('05','3시간의 벽',
-      `3시간 이내에 결승선을 통과한 기록은 ${num(sub3,'개')}입니다.`,
+      `3시간 이내에 들어온 기록은 ${num(sub3,'개')}입니다.`,
       `전체 ${ALL.length}개 기록 중 ${sub3}개. ${kno(Math.round(ALL.length/sub3))} 번의 완주 중 한 번꼴입니다.`,
       SRC,
-      [[sub3,`/${ALL.length}`,'SUB 3 기록'],[Math.round(ALL.length/sub3),'번에 1번','완주 중 SUB 3']]),
+      [[sub3,`/${ALL.length}`,'SUB 3 기록'],[ABOUT+'3','분의 1','전체 기록 중 비율']]),
 
   ...[...TIERS].reverse().map(t => card(t.n, `
      ${head(t.n, t.d, t.uniq.length + '명')}
      <div class="body"><div class="rows">${rowsOf(t)}</div></div>`)),
 
   card('다회 등재', `
-     ${head('한 시즌에 여러 차례 이름을 올린 크루원들', '', repeat.length + '명')}
-     <div class="body"><div class="rows cnt">
+     ${head('한 시즌에 여러 차례 기록을 남긴 크루원들', '', repeat.length + '명')}
+     <div class="body"><div class="rows cnt wide ppl" style="--dg:1">
        ${repeat.map((n,i) => `
          <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${repeat.length}">
            <div class="rk">${COUNT[n]}<i>회</i></div>
@@ -764,29 +785,29 @@ const HOF = [
      </div></div>`),
 
   say('07','주로 밖',
-      `올해 응원과 봉사로 ${num(cheerTot,'번')} 함께했습니다.`,
-      `${CHEER.length}명이 총 ${cheerTot}번 응원에 나섰고, 자원봉사로 함께한 날도 ${VOLUNTEER}번 있었습니다. 출발선과 결승선 밖에서도 많은 크루원이 함께했습니다.`,
+      `응원과 봉사로도 ${num(cheerTot+VOLUNTEER,'번')} 함께했습니다.`,
+      `${CHEER.length}명이 ${cheerTot}번 응원에 나섰고, 자원봉사도 ${VOLUNTEER}번 있었습니다. 레이스에 직접 참가하지 않아도 GSRC의 대회는 계속 함께 만들어졌습니다.`,
       `개인기록 시트에서 코스가 '응요'로 표기된 기록 기준 / 자원봉사 ${VOLUNTEER}회는 별도 집계`,
-      [[CHEER.length,'명','응원한 크루원'],[cheerTot,'번','응원'],[VOLUNTEER,'번','자원봉사']]),
+      [[CHEER.length,'명','응원에 참여한 크루원'],[cheerTot,'회','응원 횟수'],[VOLUNTEER,'회','자원봉사']]),
 
   card('응원요정', `
-     ${head('올해의 응원요정', '경기장 밖에서 선수들을 응원한 크루원들입니다. 응원 횟수가 많은 순서로 정리했습니다.', cheerTot + '회 / ' + CHEER.length + '명')}
+     ${head('올해의 응원요정', '경기장 밖에서 크루원들을 응원한 사람들입니다. 응원 횟수 순으로 정리했습니다.', cheerTot + '회 / ' + CHEER.length + '명')}
      <div class="body">
-       <div class="rows cnt">
+       <div class="rows cnt wide ppl" style="--dg:1">
          ${cheerTop.map(([n,c],i) => `
            <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${cheerTop.length}">
              <div class="rk">${c}<i>회</i></div>
              <div class="nm">${n}</div>
            </div>`).reverse().join('')}
        </div>
-       <p class="also">한 번씩 응원에 함께한 ${cheerOnce.length}명</p>
+       <p class="also">한 번씩 응원에 나선 ${cheerOnce.length}명</p>
        <div class="roll sm">${cheerOnce.map((n,i) => `<b style="animation-delay:${i*45}ms">${n}</b>`).join('')}</div>
      </div>`),
 
   card('전체 명단', `
-     ${head('올해 함께한 사람들', `대회 기록뿐 아니라 GSRC와 함께한 모든 사람을 담았습니다. 올해 한 번이라도 함께한 크루원 전부, 가나다순입니다.`, CREW.length + '명')}
+     ${head('올해 함께한 사람들', `대회 기록과 응원 기록에 이름을 남긴 사람들, 그리고 GSRC와 함께한 크루원들을 모두 담았습니다. 올해 한 번이라도 함께한 ${CREW.length}명, 가나다순입니다.`, CREW.length + '명')}
      <div class="body names">
-       <p class="also">대회에 나간 ${racers.length}명</p>
+       <p class="also">대회에 참가한 ${racers.length}명</p>
        <div class="roll">${racers.map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>
        <p class="also">응원으로 함께한 ${cheerNames.length}명</p>
        <div class="roll">${cheerNames.map((n,i) => `<b style="animation-delay:${(racers.length+i)*32}ms">${n}</b>`).join('')}</div>
@@ -842,74 +863,75 @@ const tally = (list, f, boom) => `<div class="rows cnt wide" style="--dg:${Math.
 
 const CAL = [
   card(`${YEAR} 일정`, `
+     ${LOGO}
      <span class="pill">GSRC / ${YEAR} SCHEDULE</span>
      ${chips(YEAR)}
      <h1>올해의<br>일정</h1>
-     <p class="lede">한 해 동안 열린 <b>모든 벙과 정기런</b>을 모았습니다.</p>`, 'cover'),
+     <p class="lede">한 해 동안 열린 <b>벙과 정기런</b>을 모았습니다.</p>`, 'cover'),
 
   say('01','일정 수',
-      `올해 ${num(SCHED.events,'개')}의 일정이 열렸습니다.`,
-      `${SCHED.hosts}명이 일정을 열었고, 일정마다 모인 인원을 모두 더하면 ${fmt(SCHED.people)}명입니다. 한 번에 평균 ${avg(SCHED.people,SCHED.events)}명이 모인 셈입니다.`,
+      `올해 총 ${num(SCHED.events,'개')}의 일정이 열렸습니다.`,
+      `${SCHED.hosts}명이 일정을 열었고, 각 일정의 참여 인원을 모두 더하면 ${fmt(SCHED.people)}명입니다. 한 번에 평균 ${avg(SCHED.people,SCHED.events)}명이 모였습니다.`,
       SRC2,
-      [[SCHED.hosts,'명','일정을 연 사람'],[fmt(SCHED.people),'명','누적 참여 인원'],[avg(SCHED.people,SCHED.events),'명','한 번 평균']]),
+      [[SCHED.hosts,'명','일정을 연 사람'],[fmt(SCHED.people),'명','누적 참여 인원'],[avg(SCHED.people,SCHED.events),'명','일정당 평균 참여 인원']]),
 
   say('02','쉬지 않은 날',
-      `${SCHED.span}일 중 ${num(SCHED.days,'일')}에 일정이 있었습니다.`,
-      `일정이 없던 날은 ${SCHED.empty}일뿐이고, 이틀 연속 비운 적은 없습니다. ${SCHED.sFrom}부터 ${SCHED.sTo}까지는 ${SCHED.streak}일 동안 하루도 빠짐없이 일정이 열렸습니다.`,
+      `${SCHED.span}일 중 ${num(SCHED.days,'일')}, GSRC 일정이 있었습니다.`,
+      `일정이 없었던 날은 ${SCHED.empty}일뿐입니다. 이틀 연속 일정이 없었던 적은 없었습니다. 특히 ${SCHED.sFrom}부터 ${SCHED.sTo}까지 ${SCHED.streak}일 동안은 매일 일정이 열렸습니다.`,
       SRC2,
-      [[SCHED.streak,'일','하루도 안 빠진 연속 기록'],[SCHED.empty,'일','일정 없던 날'],[0,'번','이틀 연속 빈 날']]),
+      [[SCHED.streak,'일','최장 연속 일정 기록'],[SCHED.empty,'일','일정이 없던 날'],[0,'회','이틀 연속 일정이 없던 날']]),
 
   card('월별', `
-     ${head('월별 일정 수', `5월이 ${MONTHS[4][0]}건으로 가장 많았습니다. 12월은 ${SCHED.to}까지 집계했습니다.`, fmt(SCHED.events) + '건')}
+     ${head('월별 일정 수', `5월에 ${MONTHS[4][0]}건으로 가장 많은 일정이 열렸습니다. 12월은 3일까지 집계했습니다.`, '총 ' + fmt(SCHED.events) + '건')}
      <div class="body">${cols(MONTHS.map(([c],i) => [(i+1) + '월', c]))}</div>`),
 
   card('요일별', `
-     ${head('요일별 누적 참여 인원', '일정마다 모인 인원을 요일별로 더했습니다. 일정은 주말에 가장 많이 열렸지만, 사람은 화요일 정기런과 일요일 대회에 가장 많이 모였습니다.', '누적 ' + fmt(SCHED.people) + '명')}
+     ${head('요일별 누적 참여 인원', '일정마다 모인 인원을 요일별로 합산했습니다. 일요일에 1,459명으로 가장 많은 인원이 모였고, 화요일이 1,366명으로 뒤를 이었습니다.', '누적 ' + fmt(SCHED.people) + '명')}
      <div class="body">${cols(WEEK.map(([d,,p]) => [d, p]))}</div>`),
 
   card('종목', `
-     ${head('종목별 일정', '건수가 많은 순서입니다. 한 번에 가장 많이 모이는 건 정기런과 훈련팀입니다.', KINDS.length + '종목')}
-     <div class="body">${tally(KINDS, ([k,c,p]) => [c,'건',k,`누적 ${fmt(p)}명 / 한 번에 평균 ${avg(p,c)}명`,Math.round(c/SCHED.events*100) + '%'])}</div>`),
+     ${head('종목별 일정', '종목별 일정 수가 많은 순서입니다. 로드러닝이 565건으로 가장 많았고, 훈련팀과 마라톤대회는 일정당 참여 인원이 많은 편이었습니다.', KINDS.length + '종목')}
+     <div class="body">${tally(KINDS, ([k,c,p]) => [c,'건',k,`누적 ${fmt(p)}명 / 일정당 평균 ${avg(p,c)}명`,Math.round(c/SCHED.events*100) + '%'])}</div>`),
 
   say('03','아침',
-      `이름에 '모닝'이 붙은 일정만 ${num(MORNING[0],'번')}입니다.`,
-      `출근 전, 해 뜨기 전에 모인 인원을 모두 더하면 ${MORNING[1]}명입니다. 다섯 번 중 한 번은 아침 일정이었습니다.`,
-      `일정명에 '모닝'이 들어간 일정 기준`,
-      [[MORNING[1],'명','누적 참여 인원'],[Math.round(MORNING[0]/SCHED.events*100),'%','전체 일정 중 아침']]),
+      `일정 이름에 '모닝'이 들어간 일정은 ${num(MORNING[0],'번')}입니다.`,
+      `출근 전, 이른 아침에 열린 일정에 참여한 인원을 모두 더하면 ${MORNING[1]}명입니다. 전체 일정의 약 ${Math.round(MORNING[0]/SCHED.events*100)}%가 아침에 열렸습니다.`,
+      `일정명에 '모닝'이 포함된 일정 기준`,
+      [[MORNING[1],'명','누적 참여 인원'],[Math.round(MORNING[0]/SCHED.events*100),'%','전체 일정 중 아침 일정']]),
 
-  card('우리 동네', `
-     ${head('가장 많이 달린 곳', '일정 이름에 들어간 장소를 셌습니다.', PLACES.length + '곳')}
+  card('장소', `
+     ${head('일정에 가장 자주 등장한 장소', '일정 이름에 포함된 장소를 기준으로 집계했습니다.', PLACES.length + '곳')}
      <div class="body">${tally(PLACES, ([k,c,p]) => [c,'번',k,`누적 ${fmt(p)}명`,''])}</div>`),
 
-  card('호스트', `
-     ${head('일정을 가장 많이 연 사람', '일정을 연 횟수와 가장 자주 연 일정입니다.', SCHED.hosts + '명 중')}
+  card('일정 개설', `
+     ${head('일정을 가장 많이 연 사람', '일정을 개설한 횟수와 가장 자주 개설한 일정입니다.', SCHED.hosts + '명 중')}
      <div class="body">${tally(HOSTS, ([n,c,t,tc]) => [c,'회',n,`${t} ${tc}회`,''])}</div>`),
 
   say('04','정기런',
-      `정기런은 ${num(REG.n,'번')} 열렸습니다.`,
-      `${REG.from}회차부터 ${REG.to}회차까지 누적 ${REG.people}명, 한 번에 평균 ${avg(REG.people,REG.n)}명이 모였습니다. 가장 많이 모인 날은 ${REG.top[0]}, ${REG.top[1]}명이었습니다.`,
+      `정기런은 올해 ${num(REG.n,'번')} 열렸습니다.`,
+      `${REG.from}회차부터 ${REG.to}회차까지 이어졌고, 누적 참여 인원은 ${REG.people}명입니다. 한 번에 평균 ${avg(REG.people,REG.n)}명이 모였으며, 가장 많은 인원이 모인 날은 ${REG.top[0]}로 ${REG.top[1]}명이 참가했습니다.`,
       `정기런 참여자 명단 기준`,
-      [[REG.people,'명','누적 참여 인원'],[avg(REG.people,REG.n),'명','한 번 평균'],[REG.top[1],'명',`최다 / ${REG.top[0]}`]]),
+      [[REG.people,'명','누적 참여 인원'],[avg(REG.people,REG.n),'명','회차당 평균 참여 인원'],[REG.top[1],'명',`최다 참여 / ${REG.top[0]}`]]),
 
   card('정기런 출석', `
-     ${head('정기런에 가장 자주 나온 크루원', `한 번이라도 나온 크루원 ${REG.faces}명 중 ${REG.ten}명이 10번 넘게 나왔습니다.`, REG.n + '회 중')}
+     ${head('정기런에 가장 자주 나온 크루원', `${REG.n}회 중 한 번이라도 정기런에 참가한 크루원은 ${REG.faces}명입니다. 이 가운데 10회 이상 참가한 사람은 ${REG.ten}명입니다.`, REG.n + '회 기준')}
      <div class="body">${tally(ATTEND, ([n,c]) => [c,'회',n,`출석률 ${Math.round(c/REG.n*1000)/10}%`,''], true)}</div>`),
 
-  card('가장 붐빈 날', `
-     ${head('가장 많이 모인 일정', '한 일정에 가장 많은 크루원이 함께한 다섯 번입니다.', 'TOP ' + CROWD.length)}
+  card('가장 많이 모인 일정', `
+     ${head('가장 많은 인원이 모인 일정', '한 번의 일정에 가장 많은 크루원이 참가한 다섯 번입니다.', 'TOP ' + CROWD.length)}
      <div class="body">${tally(CROWD, ([n,d,c],) => [c,'명',n,`${YEAR}년 ${d}`,''])}</div>`),
 
-  say('05','원정',
-      `대회 일정은 ${num(RACE[0],'번')} 있었습니다.`,
-      `대회마다 함께 나간 인원을 모두 더하면 ${RACE[1]}명입니다. 가장 많이 함께 나간 대회는 ${CROWD[0][0]}으로, ${CROWD[0][2]}명이 출전했습니다.`,
+  say('05','원정 대회',
+      `마라톤대회 일정은 ${num(RACE[0],'번')} 열렸습니다.`,
+      `대회 일정에 참가한 인원을 모두 더하면 ${RACE[1]}명입니다. 가장 많은 크루원이 함께한 대회는 ${CROWD[0][0]}으로, ${CROWD[0][2]}명이 참가했습니다.`,
       SRC2,
-      [[RACE[1],'명','누적 참가 인원'],[CROWD[0][2],'명',`최다 / ${CROWD[0][0]}`]]),
+      [[RACE[1],'명','누적 참가 인원'],[CROWD[0][2],'명',`최다 참가 / ${CROWD[0][0]}`]]),
 
   say('06','송년회',
-      `올해의 마지막 일정은 오늘, 송년회입니다.`,
-      `${fmt(SCHED.events)}번의 일정 끝에 오늘 이 자리에 모였습니다.`,
+      `한 해 동안 달리고 모였던 시간들. 오늘은 GSRC 송년회입니다.`,
+      `올해 열린 ${fmt(SCHED.events)}개의 일정과 ${REG.n}번의 정기런. ${SCHED.hosts}명이 일정을 열고, 수많은 크루원이 그 자리를 채웠습니다.`,
       SRC2,
-      [[fmt(SCHED.events),'개','올해의 일정'],[REG.n,'번','정기런'],[SCHED.hosts,'명','일정을 연 사람']]),
+      [[fmt(SCHED.events),'개','올해 열린 일정'],[REG.n,'회','정기런'],[SCHED.hosts,'명','일정을 연 사람']]),
 
   finale()
 ];
@@ -918,12 +940,12 @@ const stage = document.getElementById('stage');
 /* 어느 장에 어느 색 롤을 쓸지. 옆 장과 겹치지 않게 짰다.
    SUB 3 가 primary 보라로 올라오고, 최고 기록은 inverse-surface 로 혼자 어둡다 */
 const DECKS = {
-  hof:{slides:HOF, hues:[1,2,5,7,6,4,0,5,6,1,2,0,3,4,6,0,2],
+  hof:{slides:HOF, hues:[2,1,5,7,6,4,0,5,6,1,2,0,3,7,5,4,6,0,2],
        stick:['\u{1F3C6}','\u{1F3C1}','\u{1F30F}','⏱️','\u{1F45F}','\u{1F525}',
               '\u{1F4AA}','⚡','\u{1F680}','\u{1F48E}','\u{1F451}','\u{1F501}',
-              '\u{1F947}','\u{1F4E3}','\u{1F380}','\u{1F389}']},
+              '\u{1F947}','\u{1F3BD}','\u{1F3C5}','\u{1F4E3}','\u{1F380}','\u{1F389}']},
   /* 일정 탭. 막대와 표가 들어가는 장은 밝은 롤로 둬야 막대가 읽힌다 */
-  cal:{slides:CAL, hues:[6,2,4,1,5,0,7,6,1,3,5,0,7,6,2],
+  cal:{slides:CAL, hues:[2,6,4,1,5,0,7,6,1,3,5,0,7,6,2],
        stick:['\u{1F5D3}\uFE0F','\u{1F3C3}','\u{1F525}','\u{1F4CA}','\u{1F4C8}','\u{1F45F}',
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
               '\u{1F3C1}','\u{1F389}']}
@@ -948,6 +970,7 @@ function load(k){
        <svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHARP[i % SHARP.length]}"/></svg>`);
   });
   items = slides.map(s => [...s.querySelectorAll('.rv')]);
+  slides.forEach(reelize);
   /* 아래 막대를 장 수만큼 칸으로 나눈다. 칸 하나가 장 하나고, 누르면 그 장으로 간다 */
   segs = slides.map((s,i) => {
     const b = document.createElement('button');
@@ -984,7 +1007,9 @@ function show(fire){
   document.getElementById('prev').disabled = si === 0 && step === 0;
   document.getElementById('next').disabled = si === slides.length-1 && step === items[si].length;
   document.getElementById('pos').textContent = String(si+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
-  countUp(slides[si]);   // 숫자 슬라이드가 둘이라 현재 장만 보고 올린다
+  /* 다른 장의 릴은 되감아 둔다. 다시 들어오면 또 돌아간다 */
+  if (arrived !== slides[si]) slides.forEach((s,i) => i !== si && s.querySelectorAll('.sl.go').forEach(x => x.classList.remove('go')));
+  requestAnimationFrame(() => requestAnimationFrame(() => spin(slides[si])));
   /* 마지막 장에 들어오는 순간 한 번 터진다 */
   if (slides[si].classList.contains('finale') && arrived !== slides[si]) setTimeout(burst, 450);
   arrived = slides[si];
@@ -1003,17 +1028,40 @@ function prev(){
   show(false);
 }
 
-/* 숫자 올리기. 슬라이드에 처음 들어올 때 한 번만 */
-function countUp(slide){
-  if (slide.dataset.counted) return;
-  slide.dataset.counted = '1';
-  slide.querySelectorAll('[data-to]').forEach(b => {
-    const to = +b.dataset.to, t0 = performance.now(), dur = 900;
-    (function tick(now){
-      const p = Math.min(1, (now-t0)/dur), e = 1 - Math.pow(1-p, 3);
-      b.innerHTML = chips(Math.round(to*e).toLocaleString('ko-KR'));
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
+/* 숫자 릴. 크게 쓴 숫자의 자릿수마다 0~9 띠를 깔고, 보이는 순간 슬롯처럼 굴려 제자리에 세운다.
+   단위(<i>, <small>)는 건드리지 않는다. 자리 폭은 원래 숫자가 잡고 있어 글자가 흔들리지 않는다 */
+const SLOT = '.big .ch, .fact > b, .rk, .tm, .tmx, .cv';
+function reelize(root){
+  root.querySelectorAll(SLOT).forEach(el => {
+    if (el.dataset.reel) return;
+    el.dataset.reel = '1';
+    el.setAttribute('aria-label', el.textContent.trim());
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+      /\d/.test(n.nodeValue) && !n.parentElement.closest('small,i,.sub3') ? 1 : 2});
+    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    let k = 0;
+    nodes.forEach(n => {
+      const f = document.createDocumentFragment();
+      [...n.nodeValue].forEach(c => {
+        if (!/\d/.test(c)) { f.append(c); return; }
+        const d = +c, N = 11 + d, sl = document.createElement('span');
+        sl.className = 'sl'; sl.setAttribute('aria-hidden', 'true');
+        sl.style.setProperty('--y', `translateY(${-(10 + d) / N * 100}%)`);
+        sl.style.setProperty('--dl', (k * 55) + 'ms');
+        sl.style.setProperty('--t', (760 + k * 70) + 'ms');
+        sl.innerHTML = `<span class="ph">${c}</span><span class="sr">${
+          [...Array(N)].map((_,j) => `<span>${j % 10}</span>`).join('')}</span>`;
+        f.append(sl); k++;
+      });
+      n.replaceWith(f);
+    });
+  });
+}
+/* 펼쳐진 것만 굴린다. 아직 안 올라온 줄은 올라올 때 돈다 */
+function spin(slide){
+  slide.querySelectorAll('.sl:not(.go)').forEach(x => {
+    const rv = x.closest('.rv');
+    if (!rv || rv.classList.contains('in')) x.classList.add('go');
   });
 }
 
