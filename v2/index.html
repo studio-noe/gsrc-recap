@@ -349,6 +349,11 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   background:var(--hair);border-radius:var(--md-sys-shape-corner-full);padding:.18em .76em;animation:pop .5s backwards}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
 .roll.sm{flex:none}
+/* 아직 받지 못한 값 자리 */
+.tbd{font-weight:900;border-radius:var(--md-sys-shape-corner-extra-small);box-shadow:0 0 0 .12em color-mix(in srgb, var(--on) 14%, transparent);
+  background:color-mix(in srgb, var(--on) 14%, transparent);color:var(--on)}
+.tbd-box{margin:auto;padding:1.2em 2em;border:2px dashed var(--hair);border-radius:var(--md-sys-shape-corner-large);
+  color:var(--soft);font-weight:700;font-size:clamp(13px,2.2vmin,24px)}
 .roll.sm b{font-weight:600;font-size:clamp(11px,1.9vmin,21px)}
 .also{flex:none;margin:clamp(10px,1.9vmin,22px) 0 0;font-weight:700;color:var(--soft);
   letter-spacing:.05em;font-size:clamp(10px,1.4vmin,16px)}
@@ -522,8 +527,9 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   /* 폰에서 칸이 셋이면 2+1 로 떨어져 한 칸이 빈다. 첫 칸을 한 줄 통으로 크게 세운다 */
   .facts:has(.fact:nth-child(3)) .fact:first-child{grid-column:1/-1}
   .facts:has(.fact:nth-child(3)) .fact:first-child b{font-size:clamp(40px,12vw,60px)}
-  .rows.cnt.wide .row{--rkf:min(calc(var(--h) * .58), 9vw)}
-  .rows.cnt.wide .row.one{--rkf:min(calc(var(--h) * .44), 11vw)}
+  /* 숫자 칸이 화면 폭의 절반을 넘지 않게. 41,070원 처럼 길면 이름이 '한태 / 호' 로 쪼개진다 */
+  .rows.cnt.wide .row{--rkf:min(calc(var(--h) * .58), 9vw, calc(44vw / (var(--dg,2) * .6 + .62)))}
+  .rows.cnt.wide .row.one{--rkf:min(calc(var(--h) * .44), 11vw, calc(40vw / (var(--dg,2) * .6 + .62)))}
   .rows.cnt.wide .row.one .tm{font-size:calc(var(--h) * .36)}
   .rows.cnt.wide .nm{font-size:calc(var(--h) * .3)}
   .rows.cnt.wide .row.one .nm{font-size:calc(var(--h) * .26)}
@@ -1126,6 +1132,18 @@ const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전부'],['정현호'
                     ['남기석',3,'5 · 6 · 8월'],['양수민',3,'7 · 8 · 9월']];        // [이름, 참가=성공, 회차]
 const CH_ALL9 = ['김영식','정현호','이재형'];
 const SRC3 = `출처 / GSRC 누적거리 챌린지 ${YEAR} / 3월 ~ 11월 9회차`;
+/* 챌린지 기부. NOE 가 보낸 기부 표(data/challenge-donation.csv)에서 옮겼다. 금액 내림차순.
+   표 캡처가 박창균 줄에서 잘려 있어 그 아래 사람은 아직 없다 */
+const CH_DONATE = [['한태호',41070,3],['김다년',35705,3],['전희경',25395,2],['양수민',25395,2],['이성윤',21420,1],
+  ['유혜은',13520,1],['최재은',13155,5],['김보근',12600,1],['김지혜',8048,4],['안지은',6470,3],
+  ['하희연',6173,3],['정현호',6173,3],['오수호',5610,2],['박창균',5505,2]];        // [이름, 금액(원), 횟수]
+/* 아직 받지 못한 값. 채우면 장이 알아서 바뀐다 */
+const CH_DONATE_TOTAL = null;   // 총 기부금(원)
+const CH_DONORS = [];           // 기부해 주신 분들(가나다순으로 정렬해 보여준다)
+/* 3위와 같은 값이면 함께 올린다 */
+const top3 = (list, key) => { const s = list.slice().sort((a,b) => key(b) - key(a)); const cut = key(s[Math.min(2, s.length-1)]); return s.filter(x => key(x) >= cut); };
+const DON_AMT = top3(CH_DONATE, x => x[1]), DON_CNT = top3(CH_DONATE, x => x[2]);
+const TBD = '<b class="tbd">집계 중</b>입니다';
 const pct = (a,b) => Math.round(a/b*100);
 
 const CH = [
@@ -1164,6 +1182,28 @@ const CH = [
      ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모두 성공한 크루원입니다. 아홉 번 모두 참가한 개근은 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
      <div class="body">${tally(CH_PERFECT, ([n,c,ms]) => [c,'회',n,ms,''], true)}</div>`),
 
+  say('03','챌린지 기부',
+      CH_DONATE_TOTAL ? `챌린지에서 모인 ${num(CH_DONATE_TOTAL,'원')}이 기부되었습니다.` : `챌린지에서 모인 기부금은 ${TBD}.`,
+      `돌려받을 참가비와 배당금을 그대로 기부한 크루원들이 있었습니다. 가장 많이 기부한 사람은 ${DON_AMT[0][0]}(${fmt(DON_AMT[0][1])}원), 가장 자주 기부한 사람은 ${DON_CNT[0][0]}(${DON_CNT[0][2]}회)입니다.`,
+      SRC3 + ' / 챌린지 기부 기록',
+      [[CH_DONATE_TOTAL ? fmt(CH_DONATE_TOTAL) : '—','원','총 기부금'],[CH_DONORS.length || '—','명','기부해 주신 분'],[fmt(DON_AMT[0][1]),'원',`최고 기부 / ${DON_AMT[0][0]}`]]),
+
+  card('기부 금액', `
+     ${head('가장 많이 기부한 크루원', `챌린지 기부 금액 순입니다.${DON_AMT.length > 3 ? ' 같은 금액은 함께 올렸습니다.' : ''}`, 'TOP 3')}
+     <div class="body">${tally(DON_AMT, ([n,a,c]) => [fmt(a),'원',n,`${c}회 기부`,''], true)}</div>`),
+
+  card('기부 횟수', `
+     ${head('가장 자주 기부한 크루원', `챌린지 기부 횟수 순입니다.${DON_CNT.length > 3 ? ' 같은 횟수는 함께 올렸습니다.' : ''}`, 'TOP 3')}
+     <div class="body">${tally(DON_CNT, ([n,a,c]) => [c,'회',n,`누적 ${fmt(a)}원`,''], true)}</div>`),
+
+  card('기부해 주신 분들', `
+     ${head('기부해 주신 분들', CH_DONORS.length ? `챌린지 기부에 함께해 주신 ${CH_DONORS.length}명입니다. 가나다순입니다.` : '명단은 정리 중입니다.', CH_DONORS.length ? CH_DONORS.length + '명' : '')}
+     <div class="body names">
+       ${CH_DONORS.length
+         ? `<div class="roll">${CH_DONORS.slice().sort(ko).map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>`
+         : `<p class="tbd-box">명단이 들어갈 자리입니다</p>`}
+     </div>`),
+
   finale()
 ];
 
@@ -1181,8 +1221,9 @@ const DECKS = {
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
               '\u{1F3C1}','\u{1F389}']},
   /* 챌린지 탭. 표지는 다른 두 탭의 표지·탭 활성색과 겹치지 않는 민트 */
-  ch:{slides:CH, hues:[5,1,6,0,4,3,1,2],
-      stick:['\u{1F48E}','\u{1F6E3}\uFE0F','✅','\u{1F4CA}','\u{1F3C3}','\u{1F680}','\u{1F6E1}\uFE0F','\u{1F389}']}
+  ch:{slides:CH, hues:[5,1,6,0,4,3,1,5,2,6,0,2],
+      stick:['\u{1F48E}','\u{1F6E3}\uFE0F','✅','\u{1F4CA}','\u{1F3C3}','\u{1F680}','\u{1F6E1}\uFE0F',
+             '\u{1F91D}','\u{1F4B8}','\u{1F501}','\u{1F48C}','\u{1F389}']}
 };
 const track = document.getElementById('track');
 const tabs = [...document.querySelectorAll('#tabs button')];
@@ -1230,7 +1271,7 @@ function go(i, full){
 /* 폭죽은 그 줄이 화면에 뜨자마자 터진다. 나오기 전의 빈 카드에서 터지면 안 되니
    글자가 거의 다 떠오르는 0.25초만 기다린다. 그 사이 다른 장으로 넘기면 안 터진다 */
 let boomT = 0;
-const BOOM_ON = ['등재 기록', '3시간의 벽', '송년회', '챌린지 거리'];
+const BOOM_ON = ['등재 기록', '3시간의 벽', '송년회', '챌린지 거리', '챌린지 기부'];
 function boomAfter(it){
   clearTimeout(boomT);
   const s = slides[si];
