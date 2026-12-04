@@ -352,6 +352,14 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 @media (max-width:560px){
   .row{grid-template-columns:clamp(24px,6vmin,38px) 1fr auto}
   .nm small{display:none}
+  /* 폰에서는 줄 높이를 따라 글자가 커지다 화면 폭을 넘는다. 폭으로도 상한을 건다.
+     이름은 말줄임 없이 끝까지 보여야 한다 */
+  .nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;
+    font-size:min(calc(var(--h) * .48), 6.6vw)}
+  .row.one .nm{font-size:min(calc(var(--h) * .4), 6.6vw)}
+  .tm{font-size:min(calc(var(--h) * .6), 8.4vw)}
+  .row.one .tm{font-size:min(calc(var(--h) * .54), 9vw)}
+  .rk{font-size:min(calc(var(--h) * .44), 6.6vw)}
   .rows.cnt.wide .tm{font-size:calc(var(--h) * .42)}
   /* 폰에서 칸이 셋이면 2+1 로 떨어져 한 칸이 빈다. 첫 칸을 한 줄 통으로 크게 세운다 */
   .facts:has(.fact:nth-child(3)) .fact:first-child{grid-column:1/-1}
