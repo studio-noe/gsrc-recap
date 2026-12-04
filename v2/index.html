@@ -692,7 +692,7 @@ const card = (sec, inner, cls) => `
     </div>
   </section>`;
 
-/* 100x100 안에 그리는 도형들. 꽃잎 n 개짜리 둥근 모양과 꼭짓점 n 개짜리 각진 모양 */
+/* 100x100 안에 그리는 옛 도형들. 지금은 아래 M3 도형이 대신한다 */
 const pt = (r,a) => (50 + r*Math.cos(a)).toFixed(1) + ' ' + (50 + r*Math.sin(a)).toFixed(1);
 const flower = (n,r,bulge) => [...Array(n)].map((_,i) => {
   const a0 = 2*Math.PI*i/n, a1 = 2*Math.PI*(i+1)/n;
@@ -700,22 +700,108 @@ const flower = (n,r,bulge) => [...Array(n)].map((_,i) => {
 }).join('') + 'Z';
 const poly = (n,r,rot) => 'M' + [...Array(n)].map((_,i) => pt(r, 2*Math.PI*i/n + rot)).join('L') + 'Z';
 const star = (n,r1,r2) => 'M' + [...Array(n*2)].map((_,i) => pt(i % 2 ? r2 : r1, Math.PI*i/n - Math.PI/2)).join('L') + 'Z';
-const ROUND = [flower(8,30,52), flower(4,24,54), flower(12,38,50), flower(6,32,52)];
-const SHARP = [poly(3,48,-Math.PI/2), poly(4,48,-Math.PI/2), star(12,50,33), poly(6,46,-Math.PI/2)];
+/* ── 머티리얼 3 익스프레시브 도형 (MaterialShapes) ──
+   RoundedPolygon 처럼 꼭짓점을 잇고 모서리마다 둥글림(반지름 비율)을 건다.
+   별 모양은 바깥·안쪽 꼭짓점을 번갈아 두는 RoundedPolygon.star 와 같은 방식이다 */
+const M3 = (() => {
+  const ring = (n, inner, rot = -90, sx = 1, sy = 1) => [...Array(inner ? n*2 : n)].map((_,i) => {
+    const a = (rot + 360*i/(inner ? n*2 : n)) * Math.PI/180, r = inner && i % 2 ? 50*inner : 50;
+    return [50 + r*Math.cos(a)*sx, 50 + r*Math.sin(a)*sy];
+  });
+  const f = v => v.toFixed(2);
+  const rp = (pts, rnd) => {
+    const n = pts.length; let d = '';
+    pts.forEach((p,i) => {
+      const a = pts[(i+n-1)%n], b = pts[(i+1)%n], R = 50*(Array.isArray(rnd) ? rnd[i % rnd.length] : rnd);
+      const la = Math.hypot(a[0]-p[0],a[1]-p[1]), lb = Math.hypot(b[0]-p[0],b[1]-p[1]);
+      const ka = Math.min(R, la/2)/la, kb = Math.min(R, lb/2)/lb;
+      d += (i ? 'L' : 'M') + f(p[0]+(a[0]-p[0])*ka) + ' ' + f(p[1]+(a[1]-p[1])*ka)
+         + 'Q' + f(p[0]) + ' ' + f(p[1]) + ' ' + f(p[0]+(b[0]-p[0])*kb) + ' ' + f(p[1]+(b[1]-p[1])*kb);
+    });
+    return d + 'Z';
+  };
+  const star = (n, inner, r, ri = r, rot = -90) => rp(ring(n, inner, rot), [r, ri]);
+  /* 잎이 둥글게 부푸는 클로버·꽃은 꼭짓점을 깎아서는 안 나온다. 각도마다 반지름을 정한다 */
+  const lobes = (n, inner, k, rot = -90) => 'M' + [...Array(240)].map((_,i) => {
+    const a = 2*Math.PI*i/240, r = 50*(inner + (1-inner)*Math.pow(Math.abs(Math.cos(n*a/2)), k)), b = a + rot*Math.PI/180;
+    return f(50 + r*Math.cos(b)) + ' ' + f(50 + r*Math.sin(b));
+  }).join('L') + 'Z';
+  const poly = (n, r, rot = -90, sx, sy) => rp(ring(n, 0, rot, sx, sy), r);
+  return {
+    circle:    poly(48, 0),
+    square:    poly(4, .3, -45),
+    pill:      rp([[14,30],[86,30],[86,70],[14,70]], .5),
+    oval:      poly(48, 0, -90, 1, .68),
+    triangle:  poly(3, .28),
+    diamond:   poly(4, .2, -90, .78, 1),
+    pentagon:  poly(5, .17),
+    gem:       poly(6, .2, -90, .9, 1),
+    sunny:     star(8, .8, .15),
+    verySunny: star(8, .65, .15),
+    cookie4:   star(4, .78, .5, .5, -45),
+    cookie6:   star(6, .78, .5),
+    cookie7:   star(7, .78, .5),
+    cookie9:   star(9, .82, .5),
+    cookie12:  star(12, .84, .5),
+    clover4:   lobes(4, .36, .55, -45),
+    clover8:   lobes(8, .6, .6),
+    burst:     star(12, .72, .05),
+    softBurst: star(10, .7, .2),
+    boom:      star(15, .45, .03),
+    softBoom:  star(16, .62, .22, .1),
+    flower:    lobes(8, .72, .4),
+  };
+})();
+const SOFT  = ['sunny','cookie9','clover4','softBurst','flower','cookie6','pill','clover8','cookie12','verySunny','circle','cookie7'];
+const SPIKY = ['burst','triangle','boom','pentagon','square','diamond','gem','cookie4','softBoom','oval'];
+const seqOf = (list, k, len = 4) => [...Array(len)].map((_,j) => list[(k + j*3) % list.length]).join(' ');
+
+/* 모프. 모든 도형을 같은 점 개수로 다시 뽑아 두고, 점끼리 보간해 모양 사이를 넘나든다.
+   한 주기의 앞쪽은 머물고 뒤쪽에서 살짝 튀어나갔다 돌아오는 스프링 곡선으로 바뀐다 */
+const MORPH = (() => {
+  const N = 160, NS = 'http://www.w3.org/2000/svg', pts = {};
+  const tmp = document.createElementNS(NS,'svg'); tmp.style.cssText = 'position:absolute;width:0;height:0';
+  const pe = document.createElementNS(NS,'path'); tmp.append(pe); document.body.append(tmp);
+  for (const [k,d] of Object.entries(M3)) {
+    pe.setAttribute('d', d); const L = pe.getTotalLength();
+    let a = [...Array(N)].map((_,i) => { const q = pe.getPointAtLength(L*i/N); return [q.x, q.y]; });
+    /* 맨 위(12시)에 가장 가까운 점을 0번으로 맞춰야 돌면서 꼬이지 않는다 */
+    let best = 0, bd = 1e9;
+    a.forEach(([x,y],i) => { const dd = Math.abs(Math.atan2(y-50,x-50) + Math.PI/2); if (dd < bd) { bd = dd; best = i; } });
+    pts[k] = a.slice(best).concat(a.slice(0,best));
+  }
+  tmp.remove();
+  const toD = a => 'M' + a.map(([x,y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z';
+  const spring = x => { const c = 1.35, t = x - 1; return 1 + (c+1)*t*t*t + c*t*t; };   // easeOutBack
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const frame = now => {
+    if (!document.hidden) for (const p of document.querySelectorAll('#bgz path[data-seq], .slide.on path[data-seq]')) {
+      const seq = p.dataset.seq.split(' '), per = +p.dataset.per || 3600, t = now/per + (+p.dataset.off || 0);
+      const i = Math.floor(t) % seq.length, x = t % 1, HOLD = .5;
+      const e = x < HOLD ? 0 : spring((x - HOLD)/(1 - HOLD));
+      const A = pts[seq[i]], B = pts[seq[(i+1) % seq.length]];
+      p.setAttribute('d', toD(A.map(([ax,ay],j) => [ax + (B[j][0]-ax)*e, ay + (B[j][1]-ay)*e])));
+    }
+    requestAnimationFrame(frame);
+  };
+  if (!still.matches) requestAnimationFrame(frame);
+  /* 첫 모양을 바로 그린다. 움직임을 끈 사람에게는 이게 끝이다 */
+  return { path: (seq, per, off) => `<path d="${toD(pts[seq.split(' ')[0]])}" data-seq="${seq}" data-per="${per}" data-off="${off}"/>` };
+})();
 
 /* 배경 꾸밈 도형. 화면 가장자리에 흩어 티켓 글자를 가리지 않는다.
-   [모양, 색, 크기, left%, top%, 회전 주기, 숨 주기, 떠다님 주기] */
+   [시작 도형 번호, 무른/뾰족, 색, 크기, left%, top%, 회전 주기, 숨 주기, 떠다님 주기, 모프 주기] */
 document.getElementById('bgz').innerHTML = [
-  [ROUND[0],'#c7acff','clamp(150px,22vmin,300px)', -4,  4, 38, 6.0, 7.0],
-  [SHARP[2],'#ffc02e','clamp(90px,13vmin,170px)',  86,  -3, 24, 4.6, 5.5],
-  [ROUND[1],'#a8ecd7','clamp(130px,19vmin,250px)', 90, 62, 44, 7.2, 6.3],
-  [SHARP[0],'#ff8ab4','clamp(70px,10vmin,130px)',   3, 74, 20, 3.8, 4.8],
-  [ROUND[2],'#ffb0b2','clamp(100px,14vmin,190px)', 46, 86, 52, 5.4, 8.0],
-  [SHARP[1],'#b4d5ff','clamp(60px,8vmin,110px)',   60, -2, 28, 4.2, 5.2],
-  [SHARP[3],'#ffe09a','clamp(80px,11vmin,140px)',  -2, 40, 34, 6.6, 6.8],
-  [ROUND[3],'#8f5cf7','clamp(50px,6vmin,90px)',    96, 30, 18, 3.4, 4.4],
-].map(([d,c,sz,x,y,t,z,f],i) =>
-  `<svg viewBox="0 0 100 100" style="--s:${sz};left:${x}%;top:${y}%;fill:${c};--t:${t}s;--z:${z}s;--f:${f}s;--dl:${-i*1.7}s${i%2?';--dir:reverse':''}"><path d="${d}"/></svg>`
+  [0, SOFT, '#c7acff','clamp(150px,22vmin,300px)', -4,  4, 38, 6.0, 7.0, 3.8],
+  [0, SPIKY,'#ffc02e','clamp(90px,13vmin,170px)',  86, -3, 24, 4.6, 5.5, 3.2],
+  [1, SOFT, '#a8ecd7','clamp(130px,19vmin,250px)', 90, 62, 44, 7.2, 6.3, 4.4],
+  [1, SPIKY,'#ff8ab4','clamp(70px,10vmin,130px)',   3, 74, 20, 3.8, 4.8, 2.8],
+  [2, SOFT, '#ffb0b2','clamp(100px,14vmin,190px)', 46, 86, 52, 5.4, 8.0, 4.0],
+  [2, SPIKY,'#b4d5ff','clamp(60px,8vmin,110px)',   60, -2, 28, 4.2, 5.2, 3.0],
+  [4, SOFT, '#ffe09a','clamp(80px,11vmin,140px)',  -2, 40, 34, 6.6, 6.8, 3.5],
+  [5, SPIKY,'#8f5cf7','clamp(50px,6vmin,90px)',    96, 30, 18, 3.4, 4.4, 2.6],
+].map(([k,list,c,sz,x,y,t,z,f,m],i) =>
+  `<svg viewBox="0 0 100 100" style="--s:${sz};left:${x}%;top:${y}%;fill:${c};--t:${t}s;--z:${z}s;--f:${f}s;--dl:${-i*1.7}s${i%2?';--dir:reverse':''}">${MORPH.path(seqOf(list,k), m*1000, i*.37)}</svg>`
 ).join('');
 
 /* 숫자는 한 글자씩 칩에 넣는다. 칠한 칩과 테두리 칩이 번갈아 나온다 */
@@ -755,13 +841,13 @@ const SRC = `출처 / GSRC 대회기록 아카이브 ${YEAR} 명예의 전당`;
    도형은 셰이프 라이브러리에서 여섯 개를 꺼내 겹쳐 깔고, 이모지는 그 위를 떠다닌다.
    포인터를 움직이면 도형이 깊이별로 다르게 따라오고, 누르면 그 자리에서 이모지와 폭죽이 터진다 */
 const FIN_SHAPES = [
-  [flower(8,30,52), 'f1'], [star(12,50,33), 'f2'], [flower(4,24,54), 'f3'],
-  [poly(6,46,-Math.PI/2), 'f4'], [flower(12,38,50), 'f5'], [poly(3,48,-Math.PI/2), 'f6']];
+  [seqOf(SOFT,0), 'f1'], [seqOf(SPIKY,0), 'f2'], [seqOf(SOFT,1), 'f3'],
+  [seqOf(SPIKY,3), 'f4'], [seqOf(SOFT,4), 'f5'], [seqOf(SPIKY,1), 'f6']];
 const FIN_EMOJI = ['\u{1F3C3}‍♀️','\u{1F45F}','\u{1F3C5}','\u{1F389}','✨','\u{1F525}',
                    '\u{1F49C}','\u{1F3C1}','\u{1F38A}','\u{1F3C3}','\u{1F31F}','\u{1F942}'];
 const finale = () => card('SEE YOU', `
-     <div class="fz" aria-hidden="true">${FIN_SHAPES.map(([d,c]) =>
-       `<svg class="fs ${c}" viewBox="0 0 100 100"><path d="${d}"/></svg>`).join('')}</div>
+     <div class="fz" aria-hidden="true">${FIN_SHAPES.map(([d,c],i) =>
+       `<svg class="fs ${c}" viewBox="0 0 100 100">${MORPH.path(d, 3000 + i*450, i*.29)}</svg>`).join('')}</div>
      <div class="fe" aria-hidden="true">${FIN_EMOJI.map((e,i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
      <div class="fin-c">
        <span class="pill">GSRC / SEE YOU IN ${YEAR+1}</span>
@@ -1039,8 +1125,8 @@ function load(k){
     s.querySelector('.no').textContent = 'NO. ' + String(i+1).padStart(2,'0');
     /* 장식 도형은 글이 없는 장에만 깐다. 명단과 기록 표는 이미 빽빽해서 더 얹으면 잡음이다 */
     if (s.matches('.say, .cover, .sharp')) s.querySelector('.ticket').insertAdjacentHTML('afterbegin',
-      `<svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><path d="${ROUND[i % ROUND.length]}"/></svg>
-       <svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHARP[i % SHARP.length]}"/></svg>`);
+      `<svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true">${MORPH.path(seqOf(SOFT, i), 4200, i*.23)}</svg>
+       <svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true">${MORPH.path(seqOf(SPIKY, i), 3400, .5 + i*.19)}</svg>`);
   });
   items = slides.map(s => [...s.querySelectorAll('.rv')]);
   slides.forEach(reelize);
