@@ -1386,7 +1386,7 @@ function shareReset(){ shot = null; shareBtn.classList.remove('ready'); shareLbl
 const SHARE_TITLE = `${YEAR} GSRC recap`;
 const shareUrl = () => location.origin + location.pathname + location.hash;
 async function sendShot(f){
-  if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], title:SHARE_TITLE, text:`${SHARE_TITLE}\n${shareUrl()}`}); return; }
+  if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], text:`${SHARE_TITLE}\n${shareUrl()}`.trim()}); return; }   // title 을 같이 넘기면 앱에 따라 빈 줄이 붙는다
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
