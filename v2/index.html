@@ -1233,19 +1233,19 @@ const CH = [
      <div class="body">${cols(CH_MON.map(([m,,p]) => [m + '월', p]), '명')}</div>`),
 
   card('챌린지 누적', `
-     ${head('챌린지 누적 거리가 가장 긴 크루원', '아홉 번의 챌린지에서 각 크루원이 목표를 달성한 회차의 거리를 모두 합산했습니다.', 'TOP ' + CH_TOP.length)}
+     ${head('챌린지 누적거리 Top6', '아홉 번의 챌린지에서 각 크루원이 목표를 달성한 회차의 거리를 모두 합산했습니다.', 'TOP ' + CH_TOP.length)}
      <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',`${n}<u>${p}회 참여</u>`,`${w}회 성공`,''], true)}</div>`),
 
   card('도전 거리', `
-     ${head('가장 긴 거리에 도전해 성공한 기록', '한 회차에 세운 목표 거리가 긴 순서로, 같은 목표끼리 묶었습니다. 목표를 달성한 기록만 모았습니다.', 'TOP ' + CH_GOAL.length)}
+     ${head('챌린지 도전거리 top 10', '한 회차에 세운 목표 거리가 긴 순서로, 같은 목표끼리 묶었습니다. 목표를 달성한 기록만 모았습니다.', 'TOP ' + CH_GOAL.length)}
      <div class="body">${tally(CH_GOAL_G, ([g,v]) => [g,'km',`<span class="gl">${v.map(([n,m,km]) => `<span>${n}<u>${m}월 · ${km}km</u></span>`).join('')}</span>`,'',''], true, true)}</div>`),
 
   card('최고 달성률', `
-     ${head('목표를 가장 크게 넘어선 기록', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
+     ${head('목표거리 달성초과!', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
      <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',`${n}<u>${km}/${g}km</u>`,`${m}월 챌린지`,''], true)}</div>`),
 
   card('무패', `
-     ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모든 회차에서 목표를 달성한 크루원입니다. 아홉 번 모두 참가한 개근자는 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
+     ${head('실패는 없다, 챌린지 도전 100% 성공!', `3회 이상 참가해 모든 회차에서 목표를 달성한 크루원입니다. 아홉 번 모두 참가한 개근자는 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
      <div class="body">${tally(CH_PERFECT, ([n,c,ms]) => [c,'회',n,ms,''], true)}</div>`),
 
   say('03','챌린지 기부',
