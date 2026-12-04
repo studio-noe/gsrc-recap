@@ -306,6 +306,11 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   background:var(--hair);border-radius:var(--md-sys-shape-corner-full);padding:.18em .76em;animation:pop .5s backwards}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
 .roll.sm{flex:none}
+/* 도전 거리 묶음 : 한 줄에 여러 기록을 칩처럼 늘어놓는다 */
+.row:has(.gl){flex:1 1 auto;padding-block:.5em}
+.nm .gl{display:flex;flex-wrap:wrap;gap:.15em .9em;font-size:.62em;line-height:1.25}
+.nm .gl>span{white-space:nowrap}
+.nm .gl u{font-size:.62em}
 /* 기부자 명단처럼 이름만 있는 장은 칩을 크게, 가운데로 */
 .roll.lg{flex:1;justify-content:center;gap:clamp(8px,1.6vmin,18px)}
 .roll.lg b,.names .roll.lg b{font-size:clamp(18px,4.4vmin,46px);padding:.2em .8em;box-sizing:border-box;min-width:4.7em;text-align:center}
@@ -907,12 +912,12 @@ const cols = (data, unit = '') => {
       <span class="cl">${lab}</span>
     </div>`).join('')}</div>`;
 };
-/* 순위 행. rows(묶음, 왼쪽 숫자, 단위, 이름, 작은 글, 오른쪽) */
+/* 순위 행. rows(묶음, 왼쪽 숫자, 단위, 이름, 작은 글, 오른쪽). flat 이면 첫 줄도 강조하지 않는다(공동 기록 묶음) */
 /* 왼쪽 칸 폭은 숫자 자릿수로 잡는다. 단위가 두 글자 이상(km)이면 그만큼 더 연다 */
-const tally = (list, f, boom) => `<div class="rows cnt wide" style="--dg:${Math.max(...list.map(x => String(f(x)[0]).length + (String(f(x)[1]).length - 1) * .62))}">${list.map((x,i) => {
+const tally = (list, f, boom, flat) => `<div class="rows cnt wide" style="--dg:${Math.max(...list.map(x => String(f(x)[0]).length + (String(f(x)[1]).length - 1) * .62))}">${list.map((x,i) => {
   const [k,u,nm,sm,tm] = f(x);
   return `
-    <div class="row rv ${i === 0 && !(list[1] && String(f(list[1])[0]) === String(k)) ? 'one' : ''}" style="--n:${list.length}" ${i === 0 && boom ? 'data-boom="1"' : ''}>
+    <div class="row rv ${i === 0 && !flat && !(list[1] && String(f(list[1])[0]) === String(k)) ? 'one' : ''}" style="--n:${list.length}" ${i === 0 && boom ? 'data-boom="1"' : ''}>
       <div class="rk">${k}<i>${u}</i></div>
       <div class="nm">${nm}${sm ? `<small>${sm}</small>` : ''}</div>
       <div class="tm">${tm}</div>
@@ -1008,6 +1013,11 @@ const CH_TOP = [['정현호',962.39,9,9],['김영식',920.38,9,9],['박창균',6
 /* 목표(도전 거리)가 긴 순. 성공한 회차만. 같은 목표면 더 많이 달린 쪽이 위 [이름, 월, 뛴 km, 목표 km] */
 const CH_GOAL = [['박창균',9,162.6,160],['남기석',8,160.91,160],['김명언',8,189.92,150],['남기석',6,182.39,150],['박창균',8,173.3,150],
                  ['남기석',5,166.25,150],['장성재',10,150.62,150],['서형관',9,150.62,150],['김명언',7,150.04,150],['한태호',7,145.05,145]];
+/* 같은 목표끼리 묶는다 [목표 km, [[이름, 월, 뛴 km], ...]] */
+const CH_GOAL_G = CH_GOAL.reduce((a,[n,m,km,g]) => {
+  const last = a[a.length-1];
+  (last && last[0] === g ? last[1] : (a.push([g, []]), a[a.length-1][1])).push([n,m,km]);
+  return a; }, []);
 const CH_RATE = [['오수호',8,96,50],['김명언',6,212.62,125],['최재은',5,46.15,30],
                  ['김지혜',4,76.62,50],['임소연',4,96.99,65]];                     // [이름, 월, km, 목표]
 const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전 회차'],['정현호',9,'3월부터 11월까지 전 회차'],
@@ -1063,8 +1073,8 @@ const CH = [
      <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',`${n}<u>${p}회 참여</u>`,`${w}회 성공`,''], true)}</div>`),
 
   card('도전 거리', `
-     ${head('가장 긴 거리에 도전해 성공한 기록', '한 회차에 세운 목표 거리가 긴 순서입니다. 목표를 달성한 기록만 모았습니다.', 'TOP ' + CH_GOAL.length)}
-     <div class="body">${tally(CH_GOAL, ([n,m,km,g]) => [g,'km',`${n}<u>${km}/${g}km</u>`,`${m}월 챌린지`,''], true)}</div>`),
+     ${head('가장 긴 거리에 도전해 성공한 기록', '한 회차에 세운 목표 거리가 긴 순서로, 같은 목표끼리 묶었습니다. 목표를 달성한 기록만 모았습니다.', 'TOP ' + CH_GOAL.length)}
+     <div class="body">${tally(CH_GOAL_G, ([g,v]) => [g,'km',`<span class="gl">${v.map(([n,m,km]) => `<span>${n}<u>${m}월 · ${km}km</u></span>`).join('')}</span>`,'',''], true, true)}</div>`),
 
   card('최고 달성률', `
      ${head('목표를 가장 크게 넘어선 기록', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
