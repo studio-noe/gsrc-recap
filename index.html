@@ -374,8 +374,12 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .nm .gl>span{white-space:nowrap}
 .nm .gl u{font-size:.62em}
 /* 기부자 명단처럼 이름만 있는 장은 칩을 크게, 가운데로 */
-.roll.lg{flex:1;justify-content:center;gap:clamp(8px,1.6vmin,18px)}
-.roll.lg b,.names .roll.lg b{font-size:clamp(18px,4.4vmin,46px);padding:.2em .8em;box-sizing:border-box;min-width:4.7em;text-align:center}
+.roll.lg{flex:1;display:grid;grid-template-columns:repeat(8,1fr);align-content:center;gap:clamp(8px,1.4vmin,16px)}
+.roll.lg b,.names .roll.lg b{font-size:clamp(15px,min(4.2vmin,2.1vw),40px);padding:.28em .2em;box-sizing:border-box;min-width:0;text-align:center}
+@media (max-width:560px){
+  .roll.lg{grid-template-columns:repeat(4,1fr);gap:10px 6px}
+  .roll.lg b,.names .roll.lg b{font-size:min(4.6vw,22px);padding:.5em .2em}
+}
 /* 아직 받지 못한 값 자리 */
 .tbd{font-weight:900;border-radius:var(--md-sys-shape-corner-extra-small);box-shadow:0 0 0 .12em color-mix(in srgb, var(--on) 14%, transparent);
   background:color-mix(in srgb, var(--on) 14%, transparent);color:var(--on)}
