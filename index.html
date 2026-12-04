@@ -446,6 +446,9 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   .rows.cnt.wide .row.one .tm{font-size:calc(var(--h) * .36)}
   .rows.cnt.wide .nm{font-size:calc(var(--h) * .3)}
   .rows.cnt.wide .row.one .nm{font-size:calc(var(--h) * .26)}
+  /* 사람 이름 목록은 짧으니 일정 이름처럼 줄이지 않는다 */
+  .rows.cnt.wide.ppl .nm{font-size:min(calc(var(--h) * .48), 6.6vw)}
+  .rows.cnt.wide.ppl .row.one .nm{font-size:min(calc(var(--h) * .4), 7.4vw)}
   .sticker{font-size:40px;right:-4px;top:-18px}
   .deckcard{height:min(690px,calc(100vh - 122px))}
 }
@@ -520,6 +523,19 @@ const CHEER = [
   ['송수현',1],['윤영재',1],['서형관',1],['임소연',1],['양진아',1],['김명언',1]
 ];
 const VOLUNTEER = 6;
+
+/* 코스별 출전. 개인기록 시트에서 응요/자봉과 샘플 행을 빼고 센 값. DNF 도 출발선에 섰으니 넣었다.
+   사람 수는 코스마다 따로 센다. 풀과 하프를 둘 다 뛰었으면 양쪽에 한 번씩 들어간다 */
+const COURSE = [['풀코스',39,60],['하프',35,61],['10km',43,77]];   // [코스, 사람, 출전 횟수]
+const COURSE_ETC = [['32K',14],['5K',7]];                           // [코스, 출전 횟수]
+const RACERS = 70, ENTRIES = 219;
+/* 모든 코스를 통틀어 대회에 나간 횟수. 6회가 다섯 명이라 10위 자리에 함께 올려 11명이다 */
+const MOST = [
+  ['남기석',15,'풀 3 · 하프 5 · 10K 7'],['김지혜',12,'풀 2 · 하프 2 · 32K 1 · 10K 6 · 5K 1'],
+  ['전민재',9,'풀 4 · 하프 2 · 32K 1 · 10K 2'],['서형관',9,'풀 2 · 하프 4 · 10K 3'],
+  ['임세연',7,'풀 2 · 하프 1 · 32K 1 · 10K 2 · 5K 1'],['유혜은',7,'풀 1 · 하프 2 · 10K 3 · 5K 1'],
+  ['하영수',6,'풀 3 · 하프 3'],['김명언',6,'풀 2 · 하프 4'],['이재형',6,'풀 3 · 32K 1 · 10K 2'],
+  ['정현호',6,'풀 1 · 하프 1 · 32K 1 · 10K 2 · 5K 1'],['하희연',6,'풀 1 · 하프 3 · 32K 1 · 10K 1']];
 
 /* 올해 개인기록 시트에 한 줄이라도 남긴 모든 이름. 명전도 응요도 여기서 갈라진다 */
 const CREW = ['강성원','강태연','구현우','김다년','김대훈','김동찬','김명언','김민주','김민호','김병채',
@@ -730,7 +746,24 @@ const HOF = [
        <div class="tmx">${best.time}</div>
      </div></div>`, 'sharp'),
 
-  say('06','주로 밖',
+  say('06','코스별 출전',
+      `올해 ${num(RACERS,'명')}이 대회 출발선에 섰습니다.`,
+      `풀코스 ${COURSE[0][1]}명, 하프 ${COURSE[1][1]}명, 10km ${COURSE[2][1]}명이 출전했습니다. 출전 횟수를 모두 더하면 ${ENTRIES}번입니다.`,
+      `개인기록 시트 기준 / 응원·자봉 제외, DNF 포함 / 여러 코스에 나갔으면 코스마다 셈 / 그 밖에 ${COURSE_ETC.map(([c,n]) => c + ' ' + n + '회').join(', ')}`,
+      COURSE.map(([c,p,n]) => [p,'명',`${c} / ${n}회 출전`])),
+
+  card('최다 출전', `
+     ${head('대회에 가장 많이 나간 크루원', '풀, 하프, 10km를 비롯한 모든 코스를 통틀어 센 출전 횟수입니다.', 'TOP 10')}
+     <div class="body"><div class="rows cnt wide ppl" style="--dg:2">
+       ${MOST.map(([n,c,by],i) => `
+         <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${MOST.length}" ${i === 0 ? 'data-boom="1"' : ''}>
+           <div class="rk">${c}<i>회</i></div>
+           <div class="nm">${n}<small>${by}</small></div>
+           <div class="tm"></div>
+         </div>`).reverse().join('')}
+     </div></div>`),
+
+  say('07','주로 밖',
       `올해 응원과 봉사로 ${num(cheerTot,'번')} 함께했습니다.`,
       `${CHEER.length}명이 총 ${cheerTot}번 응원에 나섰고, 자원봉사로 함께한 날도 ${VOLUNTEER}번 있었습니다. 출발선과 결승선 밖에서도 많은 크루원이 함께했습니다.`,
       `개인기록 시트에서 코스가 '응요'로 표기된 기록 기준 / 자원봉사 ${VOLUNTEER}회는 별도 집계`,
