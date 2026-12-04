@@ -449,9 +449,10 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 @media (max-width:560px){.share{padding:0;width:34px;justify-content:center}.share b{display:none}}
 
 /* ── 위 탭. 시트 탭 하나가 덱 하나다 ── */
-/* 탭과 공유 버튼을 한 줄로 묶어 가운데에 둔다 */
+/* 탭은 화면 정중앙. 공유 버튼은 탭 오른쪽 바깥에 매단다(가운데 계산에 끼지 않게) */
 .topbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
-  top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px}
+  top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center}
+.topbar .share{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .tabs{display:flex;gap:3px;padding:3px;
   border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-surface-container-high)}
 .tabs button{padding:.5em 1.15em;border-radius:var(--md-sys-shape-corner-full);
