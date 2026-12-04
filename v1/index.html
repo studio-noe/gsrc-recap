@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2026 GSRC recap</title>
-<meta name="description" content="한 해 동안 함께 달린 기록. 명예의 전당 · 일정 · 챌린지">
+<meta name="description" content="한 해 동안 함께 달린 기록. 명예의 전당, 일정, 챌린지">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GSRC">
 <meta property="og:title" content="2026 GSRC recap">
-<meta property="og:description" content="한 해 동안 함께 달린 기록. 명예의 전당 · 일정 · 챌린지">
+<meta property="og:description" content="한 해 동안 함께 달린 기록. 명예의 전당, 일정, 챌린지">
 <meta property="og:url" content="https://studio-noe.github.io/gsrc-2026/">
 <meta property="og:image" content="https://studio-noe.github.io/gsrc-2026/og.png">
 <meta property="og:image:width" content="1200">
@@ -1092,7 +1092,7 @@ const CH = [
 
   card('도전 거리', `
      ${head('챌린지 도전거리 Top10', '한 회차에 세운 목표 거리가 긴 순서로, 같은 목표끼리 묶었습니다. 목표를 달성한 기록만 모았습니다.', '성공 기록만')}
-     <div class="body">${tally(CH_GOAL_G, ([g,v]) => [g,'km',`<span class="gl">${v.map(([n,m,km]) => `<span>${n}<u>${m}월 · ${km}km</u></span>`).join('')}</span>`,'',''], true, true)}</div>`),
+     <div class="body">${tally(CH_GOAL_G, ([g,v]) => [g,'km',`<span class="gl">${v.map(([n,m,km]) => `<span>${n}<u>${m}월 ${km}km</u></span>`).join('')}</span>`,'',''], true, true)}</div>`),
 
   card('최고 달성률', `
      ${head('목표거리 달성초과!', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
