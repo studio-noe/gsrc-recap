@@ -660,7 +660,7 @@ const topTier = (t, n) => {
   return best < TIERS.indexOf(t) ? `<i class="sub3">${TIERS[best].n}</i>` : '';
 };
 const rowsOf = (t) => t.uniq.map((e,i) => `
-  <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${t.uniq.length}" ${i === 0 && t.n === 'SUB 3' ? 'data-boom="1"' : ''}>
+  <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${t.uniq.length}" ${i === 0 && (t.n === 'SUB 3' || t.n === 'SINGLE') ? 'data-boom="1"' : ''}>
     <div class="rk">${i+1}</div>
     <div class="nm">${e.name}${e.n > 1 ? `<u>${e.n}회</u>` : ''}${topTier(t, e.name)}<small>${YEAR} ${e.race}</small></div>
     <div class="tm">${e.time}</div>
@@ -799,7 +799,7 @@ const HOF = [
      <div class="body">
        <div class="rows cnt wide ppl" style="--dg:1">
          ${cheerTop.map(([n,c],i) => `
-           <div class="row rv ${i === 0 && c > cheerTop[1][1] ? 'one' : ''}" style="--n:${cheerTop.length}">
+           <div class="row rv ${i === 0 && c > cheerTop[1][1] ? 'one' : ''}" style="--n:${cheerTop.length}" ${i === 0 ? 'data-boom="1"' : ''}>
              <div class="rk">${c}<i>회</i></div>
              <div class="nm">${n}</div>
            </div>`).reverse().join('')}
@@ -909,7 +909,7 @@ const CAL = [
 
   card('일정 개설', `
      ${head('일정을 가장 많이 연 사람', '일정을 개설한 횟수와 가장 자주 개설한 일정입니다.', SCHED.hosts + '명 중')}
-     <div class="body">${tally(HOSTS, ([n,c,t,tc]) => [c,'회',n,`${t} ${tc}회`,''])}</div>`),
+     <div class="body">${tally(HOSTS, ([n,c,t,tc]) => [c,'회',n,`${t} ${tc}회`,''], true)}</div>`),
 
   say('04','정기런',
       `정기런은 올해 ${num(REG.n,'번')} 열렸습니다.`,
@@ -923,7 +923,7 @@ const CAL = [
 
   card('가장 많이 모인 일정', `
      ${head('가장 많은 인원이 모인 일정', '한 번의 일정에 가장 많은 크루원이 참가한 다섯 번입니다.', 'TOP ' + CROWD.length)}
-     <div class="body">${tally(CROWD, ([n,d,c],) => [c,'명',n,`${YEAR}년 ${d}`,''])}</div>`),
+     <div class="body">${tally(CROWD, ([n,d,c],) => [c,'명',n,`${YEAR}년 ${d}`,''], true)}</div>`),
 
   say('05','원정 대회',
       `마라톤대회 일정은 ${num(RACE[0],'번')} 열렸습니다.`,
@@ -1000,6 +1000,7 @@ function go(i, full){
 /* 폭죽은 그 줄이 화면에 뜨자마자 터진다. 나오기 전의 빈 카드에서 터지면 안 되니
    글자가 거의 다 떠오르는 0.25초만 기다린다. 그 사이 다른 장으로 넘기면 안 터진다 */
 let boomT = 0;
+const BOOM_ON = ['등재 기록', '3시간의 벽', '송년회'];
 function boomAfter(it){
   clearTimeout(boomT);
   const s = slides[si];
@@ -1025,6 +1026,11 @@ function show(fire){
   requestAnimationFrame(() => requestAnimationFrame(() => spin(slides[si])));
   /* 마지막 장에 들어오는 순간 한 번 터진다 */
   if (slides[si].classList.contains('finale') && arrived !== slides[si]) setTimeout(burst, 450);
+  /* 큰 숫자 하나로 말하는 장 몇 개는 들어서서 제목이 뜨자마자 터진다 */
+  else if (fire && BOOM_ON.includes(slides[si].dataset.sec) && arrived !== slides[si]) {
+    clearTimeout(boomT); const s = slides[si];
+    boomT = setTimeout(() => { if (slides[si] === s) burst(); }, 350);
+  }
   arrived = slides[si];
   fitNames(slides[si]);
 }
