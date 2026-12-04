@@ -487,6 +487,7 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 <nav class="tabs" id="tabs" role="tablist" aria-label="덱">
   <button type="button" role="tab" data-k="hof">명예의 전당</button>
   <button type="button" role="tab" data-k="cal">일정</button>
+  <button type="button" role="tab" data-k="ch">챌린지</button>
 </nav>
 <main class="stage" id="stage"></main>
 <div class="bar">
@@ -856,10 +857,11 @@ const cols = (data) => {
     </div>`).join('')}</div>`;
 };
 /* 순위 행. rows(묶음, 왼쪽 숫자, 단위, 이름, 작은 글, 오른쪽) */
-const tally = (list, f, boom) => `<div class="rows cnt wide" style="--dg:${Math.max(...list.map(x => String(f(x)[0]).length))}">${list.map((x,i) => {
+/* 왼쪽 칸 폭은 숫자 자릿수로 잡는다. 단위가 두 글자 이상(km)이면 그만큼 더 연다 */
+const tally = (list, f, boom) => `<div class="rows cnt wide" style="--dg:${Math.max(...list.map(x => String(f(x)[0]).length + (String(f(x)[1]).length - 1) * .62))}">${list.map((x,i) => {
   const [k,u,nm,sm,tm] = f(x);
   return `
-    <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${list.length}" ${i === 0 && boom ? 'data-boom="1"' : ''}>
+    <div class="row rv ${i === 0 && !(list[1] && String(f(list[1])[0]) === String(k)) ? 'one' : ''}" style="--n:${list.length}" ${i === 0 && boom ? 'data-boom="1"' : ''}>
       <div class="rk">${k}<i>${u}</i></div>
       <div class="nm">${nm}${sm ? `<small>${sm}</small>` : ''}</div>
       <div class="tm">${tm}</div>
@@ -940,6 +942,67 @@ const CAL = [
   finale()
 ];
 
+/* ── 챌린지 탭 : GSRC 누적거리 챌린지 시트 ──
+   3월부터 11월까지 2주씩 아홉 번. 1월·12월 탭은 빈 양식이라 뺐다(2월 탭은 없다).
+   성공은 그 회차 누적거리가 목표거리 이상인 칸. 시트의 달성여부 표기와 같다 */
+const CH_MON = [[3,820.02,12,9],[4,1203.38,18,16],[5,1398.07,18,15],[6,1792.76,23,18],[7,1484.98,18,13],
+                [8,2081.49,23,17],[9,1736.12,19,16],[10,809.34,15,7],[11,1149.18,16,9]];   // [월, km 합, 참가, 성공]
+const CH_KM = CH_MON.reduce((a,m) => a + m[1], 0);
+const CH_TRY = CH_MON.reduce((a,m) => a + m[2], 0), CH_WIN = CH_MON.reduce((a,m) => a + m[3], 0);
+const CH_PPL = 59;            // 한 번이라도 참가한 사람
+const CH_FINE = 420000;       // 회차별 총벌금 합. 실패 42번 × 만 원
+const CH_BONUS = [10, 11429]; // 1인 배당금이 가장 컸던 회차
+const CH_TOP = [['정현호',962.4,9,9],['김영식',920.4,9,9],['이재형',765.0,9,6],
+                ['김명언',756.5,5,4],['박창균',660.6,5,5],['하희연',574.3,8,8]];   // [이름, 누적 km, 참가, 성공]
+const CH_RATE = [['오수호',8,96,50],['김명언',6,212.62,125],['최재은',5,46.15,30],
+                 ['김지혜',4,76.62,50],['임소연',4,96.99,65]];                     // [이름, 월, km, 목표]
+const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전부'],['정현호',9,'3월부터 11월까지 전부'],
+                    ['하희연',8,'7월만 빼고 전부'],['박창균',5,'5 · 7 · 8 · 9 · 10월'],
+                    ['임소연',4,'3 · 4 · 8 · 11월'],['전민재',3,'3 · 8 · 11월'],
+                    ['남기석',3,'5 · 6 · 8월'],['양수민',3,'7 · 8 · 9월']];        // [이름, 참가=성공, 회차]
+const CH_ALL9 = ['김영식','정현호','이재형'];
+const SRC3 = `출처 / GSRC 누적거리 챌린지 ${YEAR} / 3월 ~ 11월 9회차`;
+const pct = (a,b) => Math.round(a/b*100);
+
+const CH = [
+  card(`${YEAR} 챌린지`, `
+     ${LOGO}
+     <span class="pill">GSRC / ${YEAR} CHALLENGE</span>
+     ${chips(YEAR)}
+     <h1>누적거리<br>챌린지</h1>
+     <p class="lede">2주씩 아홉 번, <b>지난달의 나</b>를 넘어선 기록을 모았습니다.</p>`, 'cover'),
+
+  say('01','챌린지 거리',
+      `${CH_MON.length}번의 챌린지로 ${num(Math.round(CH_KM),'km')}를 달렸습니다.`,
+      `3월부터 11월까지 2주씩 열린 누적거리 챌린지에서 달린 거리를 모두 더했습니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
+      SRC3,
+      [[CH_MON.length,'회','챌린지'],[CH_PPL,'명','참가한 크루원'],[CH_TRY,'번','도전']]),
+
+  say('02','달성',
+      `${CH_PPL}명이 ${CH_TRY}번 도전했고, ${num(CH_WIN,'번')} 끝까지 갔습니다.`,
+      `성공률은 ${pct(CH_WIN,CH_TRY)}%입니다. 목표에 닿지 못한 ${CH_TRY-CH_WIN}번의 벌금 ${fmt(CH_FINE/10000)}만 원은 성공한 크루원들에게 배당으로 돌아갔습니다.`,
+      SRC3 + ' / 성공은 누적거리가 목표거리 이상인 회차',
+      [[pct(CH_WIN,CH_TRY),'%','성공률'],[fmt(CH_FINE/10000),'만 원','모인 벌금'],[fmt(CH_BONUS[1]),'원',`최고 1인 배당 / ${CH_BONUS[0]}월`]]),
+
+  card('회차별', `
+     ${head('회차별 누적거리', `8월에 ${fmt(Math.round(CH_MON[5][1]))}km로 가장 많이 달렸습니다. 성공률이 가장 낮았던 회차는 10월(${pct(CH_MON[7][3],CH_MON[7][2])}%)입니다.`, '총 ' + fmt(Math.round(CH_KM)) + 'km')}
+     <div class="body">${cols(CH_MON.map(([m,km]) => [m + '월', Math.round(km)]))}</div>`),
+
+  card('챌린지 누적', `
+     ${head('챌린지로 가장 많이 달린 크루원', '아홉 번의 챌린지에서 달린 거리를 사람별로 더했습니다.', 'TOP ' + CH_TOP.length)}
+     <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',n,`${p}회 참가 / ${w}회 성공`,''], true)}</div>`),
+
+  card('최고 달성률', `
+     ${head('목표를 가장 크게 넘긴 2주', '한 회차 동안 목표거리 대비 가장 많이 달린 다섯 번입니다.', 'TOP ' + CH_RATE.length)}
+     <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',n,`${m}월 / ${km}km · 목표 ${g}km`,''], true)}</div>`),
+
+  card('무패', `
+     ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모두 성공한 크루원입니다. 아홉 번 모두 참가한 개근은 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
+     <div class="body">${tally(CH_PERFECT, ([n,c,ms]) => [c,'회',n,ms,''], true)}</div>`),
+
+  finale()
+];
+
 const stage = document.getElementById('stage');
 /* 어느 장에 어느 색 롤을 쓸지. 옆 장과 겹치지 않게 짰다.
    SUB 3 가 primary 보라로 올라오고, 최고 기록은 inverse-surface 로 혼자 어둡다 */
@@ -952,7 +1015,10 @@ const DECKS = {
   cal:{slides:CAL, hues:[2,6,4,1,5,0,7,6,1,3,5,0,7,6,2],
        stick:['\u{1F5D3}\uFE0F','\u{1F3C3}','\u{1F525}','\u{1F4CA}','\u{1F4C8}','\u{1F45F}',
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
-              '\u{1F3C1}','\u{1F389}']}
+              '\u{1F3C1}','\u{1F389}']},
+  /* 챌린지 탭. 표지는 다른 두 탭의 표지·탭 활성색과 겹치지 않는 민트 */
+  ch:{slides:CH, hues:[5,1,6,0,4,3,1,2],
+      stick:['\u{1F48E}','\u{1F6E3}\uFE0F','✅','\u{1F4CA}','\u{1F3C3}','\u{1F680}','\u{1F6E1}\uFE0F','\u{1F389}']}
 };
 const track = document.getElementById('track');
 const tabs = [...document.querySelectorAll('#tabs button')];
@@ -1000,7 +1066,7 @@ function go(i, full){
 /* 폭죽은 그 줄이 화면에 뜨자마자 터진다. 나오기 전의 빈 카드에서 터지면 안 되니
    글자가 거의 다 떠오르는 0.25초만 기다린다. 그 사이 다른 장으로 넘기면 안 터진다 */
 let boomT = 0;
-const BOOM_ON = ['등재 기록', '3시간의 벽', '송년회'];
+const BOOM_ON = ['등재 기록', '3시간의 벽', '송년회', '챌린지 거리'];
 function boomAfter(it){
   clearTimeout(boomT);
   const s = slides[si];
@@ -1175,6 +1241,6 @@ function toggleFs(){
 }
 document.getElementById('fs').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
 
-/* 주소 뒤에 #cal 을 붙이면 일정 탭으로 바로 열린다 */
+/* 주소 뒤에 #cal 을 붙이면 일정 탭, #ch 를 붙이면 챌린지 탭으로 바로 열린다 */
 load(location.hash.slice(1));
 </script>
