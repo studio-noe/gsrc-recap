@@ -1,6 +1,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2026 GSRC recap</title>
+<meta name="description" content="한 해 동안 함께 달린 기록. 명예의 전당 · 일정 · 챌린지">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GSRC">
+<meta property="og:title" content="2026 GSRC recap">
+<meta property="og:description" content="한 해 동안 함께 달린 기록. 명예의 전당 · 일정 · 챌린지">
+<meta property="og:url" content="https://studio-noe.github.io/gsrc-2026/">
+<meta property="og:image" content="https://studio-noe.github.io/gsrc-2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 GSRC recap">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 GSRC recap">
+<meta name="twitter:image" content="https://studio-noe.github.io/gsrc-2026/og.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1367,8 +1380,11 @@ const loadMS = () => msLib || (msLib = new Promise((ok, no) => {
 }));
 const shotKey = () => slides[si];   // 탭을 바꾸면 장 요소가 새로 지어지므로 요소로 비교한다
 function shareReset(){ shot = null; shareBtn.classList.remove('ready'); shareLbl.textContent = '공유'; }
+/* 공유 글 : 제목 한 줄 + 주소 한 줄. 주소는 지금 탭(#cal, #ch)까지 붙인다 */
+const SHARE_TITLE = `${YEAR} GSRC recap`;
+const shareUrl = () => location.origin + location.pathname + location.hash;
 async function sendShot(f){
-  if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], title:'GSRC ' + YEAR}); return; }
+  if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], title:SHARE_TITLE, text:`${SHARE_TITLE}\n${shareUrl()}`}); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
