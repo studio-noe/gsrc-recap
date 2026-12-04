@@ -799,7 +799,7 @@ const HOF = [
      <div class="body">
        <div class="rows cnt wide ppl" style="--dg:1">
          ${cheerTop.map(([n,c],i) => `
-           <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${cheerTop.length}">
+           <div class="row rv ${i === 0 && c > cheerTop[1][1] ? 'one' : ''}" style="--n:${cheerTop.length}">
              <div class="rk">${c}<i>회</i></div>
              <div class="nm">${n}</div>
            </div>`).reverse().join('')}
