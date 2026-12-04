@@ -1546,9 +1546,9 @@ const loadMS = () => msLib || (msLib = new Promise((ok, no) => {
 }));
 const shotKey = () => slides[si];   // 탭을 바꾸면 장 요소가 새로 지어지므로 요소로 비교한다
 function shareReset(){ shot = null; shareBtn.classList.remove('ready'); shareLbl.textContent = '공유'; }
-/* 공유 글 : 제목 한 줄 + 주소 한 줄. 주소는 지금 탭(#cal, #ch)까지 붙인다 */
-const SHARE_TITLE = `${YEAR} GSRC recap`;
-const shareUrl = () => location.origin + location.pathname + location.hash;
+/* 공유 글 : 제목 한 줄 + 주소 한 줄(탭 표시 없이) */
+const SHARE_TITLE = `GSRC recap ${YEAR}`;
+const shareUrl = () => location.origin + location.pathname;
 async function sendShot(f){
   if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], text:`${SHARE_TITLE}\n${shareUrl()}`.trim()}); return; }   // title 을 같이 넘기면 앱에 따라 빈 줄이 붙는다
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
