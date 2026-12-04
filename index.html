@@ -1,0 +1,715 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSRC 명예의 전당</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+/* 페이퍼로지. 쓰는 굵기만 불러온다 : 본문 500, 숫자와 라벨 600, 제목과 이름 900 */
+@font-face{font-family:"Paperozi";font-weight:500;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2")}
+@font-face{font-family:"Paperozi";font-weight:600;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Paperozi";font-weight:700;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2")}
+@font-face{font-family:"Paperozi";font-weight:900;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2") format("woff2")}
+/* 유튜브 리캡 2026 참고. 한 장이 티켓 한 장이고, 뒤에 색 카드가 비스듬히 깔린다 */
+:root{
+  /* M3 색 롤. 씨앗 색 #FFC02E 로 material-color-utilities 의 Expressive 스킴을 돌려 뽑았다.
+     모든 색에 짝이 되는 on- 색이 있어서 대비는 롤이 보장한다 */
+  --md-sys-color-primary:#7B4D87;            --md-sys-color-on-primary:#FFFFFF;
+  --md-sys-color-primary-container:#FBD7FF;  --md-sys-color-on-primary-container:#62356E;
+  --md-sys-color-secondary:#55633C;          --md-sys-color-on-secondary:#FFFFFF;
+  --md-sys-color-secondary-container:#D8E9B7;--md-sys-color-on-secondary-container:#3E4B27;
+  --md-sys-color-tertiary:#685F1E;           --md-sys-color-on-tertiary:#FFFFFF;
+  --md-sys-color-tertiary-container:#F0E495; --md-sys-color-on-tertiary-container:#4F4706;
+  --md-sys-color-error:#BA1A1A;              --md-sys-color-on-error:#FFFFFF;
+  --md-sys-color-surface:#FFF9ED;            --md-sys-color-on-surface:#1E1C10;
+  --md-sys-color-surface-variant:#ECE2C6;    --md-sys-color-on-surface-variant:#4C4732;
+  --md-sys-color-surface-dim:#E1DAC7;
+  --md-sys-color-surface-container-lowest:#FFFFFF;
+  --md-sys-color-surface-container-low:#FBF3E0;
+  --md-sys-color-surface-container:#F5EDDB;
+  --md-sys-color-surface-container-high:#EFE8D5;
+  --md-sys-color-surface-container-highest:#E9E2D0;
+  --md-sys-color-outline:#7E775F;            --md-sys-color-outline-variant:#CFC6AB;
+  --md-sys-color-inverse-surface:#343024;    --md-sys-color-inverse-on-surface:#F8F0DD;
+  --md-sys-color-shadow:#000000;
+
+  /* M3 모서리 반경 스케일 열 단계. 눈대중 값을 쓰지 않는다 */
+  --md-sys-shape-corner-none:0px;
+  --md-sys-shape-corner-extra-small:4px;
+  --md-sys-shape-corner-small:8px;
+  --md-sys-shape-corner-medium:12px;
+  --md-sys-shape-corner-large:16px;
+  --md-sys-shape-corner-large-increased:20px;
+  --md-sys-shape-corner-extra-large:28px;
+  --md-sys-shape-corner-extra-large-increased:32px;
+  --md-sys-shape-corner-extra-extra-large:48px;
+  --md-sys-shape-corner-full:9999px;
+
+  --disp:"Paperozi","Apple SD Gothic Neo",system-ui,sans-serif;
+  --body:"Paperozi","Apple SD Gothic Neo",system-ui,sans-serif;
+  --bg:var(--md-sys-color-surface-dim);
+  --ink:var(--md-sys-color-on-surface);
+}
+/* 장마다 티켓이 다른 색 롤을 쓴다. 진한 롤과 컨테이너 롤을 섞어 밝기도 같이 흔든다 */
+.h0{--card:var(--md-sys-color-surface-container-low); --on:var(--md-sys-color-on-surface)}
+.h1{--card:var(--md-sys-color-tertiary-container);    --on:var(--md-sys-color-on-tertiary-container)}
+.h2{--card:var(--md-sys-color-primary);               --on:var(--md-sys-color-on-primary)}
+.h3{--card:var(--md-sys-color-inverse-surface);       --on:var(--md-sys-color-inverse-on-surface)}
+.h4{--card:var(--md-sys-color-secondary);             --on:var(--md-sys-color-on-secondary)}
+.h5{--card:var(--md-sys-color-secondary-container);   --on:var(--md-sys-color-on-secondary-container)}
+.h6{--card:var(--md-sys-color-primary-container);     --on:var(--md-sys-color-on-primary-container)}
+.h7{--card:var(--md-sys-color-tertiary);              --on:var(--md-sys-color-on-tertiary)}
+/* 선, 흐린 글자, 뒤에 깔리는 카드, 장식 도형은 전부 카드 색에서 뽑는다 */
+.slide{
+  --hair:color-mix(in srgb, var(--on) 16%, transparent);
+  --soft:color-mix(in srgb, var(--on) 66%, transparent);
+  --ghost:color-mix(in srgb, var(--card) 58%, var(--md-sys-color-surface));
+  --deco:color-mix(in srgb, var(--on) 15%, transparent);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);
+  word-break:keep-all;line-break:strict;font-feature-settings:"tnum" 1;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#boom{position:fixed;inset:0;z-index:40;pointer-events:none}
+
+.stage{position:relative;z-index:1;height:100%;display:grid}
+.slide{grid-area:1/1;display:none;place-items:center;
+  padding:clamp(16px,3vmin,38px) clamp(18px,3.4vmin,50px) calc(clamp(16px,3vmin,38px) + 32px)}
+.slide.on{display:grid}
+
+/* ── 티켓 ── */
+.deckcard{position:relative;width:min(1180px,93vw);height:min(690px,calc(100vh - 116px))}
+/* 문장 한 줄짜리 장은 리캡처럼 세로로 긴 티켓이다. 16:9 로 늘리면 오른쪽이 통째로 빈다 */
+.say .deckcard,.cover .deckcard{width:min(720px,92vw);height:min(560px,calc(100vh - 132px))}
+/* 숫자와 바로 뒤의 단위는 줄바꿈으로 떨어지면 안 된다 */
+.nw{white-space:nowrap}
+.ghost{position:absolute;inset:0;border-radius:var(--md-sys-shape-corner-extra-large-increased);background:var(--ghost);display:block}
+.g1{transform:rotate(2.6deg)}
+.g2{transform:rotate(-3.6deg);opacity:.5}
+.slide.on .g1{animation:fan .55s cubic-bezier(.2,.9,.3,1.1) backwards}
+.slide.on .g2{animation:fan .55s .06s cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes fan{from{transform:rotate(0);opacity:0}}
+
+.ticket{--stub:clamp(58px,8.4vmin,88px);
+  position:relative;height:100%;display:flex;flex-direction:column;
+  background:var(--card);color:var(--on);
+  border-radius:var(--md-sys-shape-corner-extra-large-increased);
+  box-shadow:0 26px 60px color-mix(in srgb, var(--md-sys-color-shadow) 20%, transparent)}
+.slide.on .ticket{animation:drop .5s cubic-bezier(.2,.9,.3,1.06) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(26px) rotate(-1.4deg)}}
+/* 반쪽으로 뜯는 자리. 점선과 양옆 홈 */
+.ticket::before,.ticket::after{content:"";position:absolute;bottom:var(--stub);
+  width:34px;height:34px;border-radius:50%;background:var(--bg);transform:translateY(50%)}
+.ticket::before{left:-17px}
+.ticket::after{right:-17px}
+.tear{position:absolute;left:32px;right:32px;bottom:var(--stub);
+  border-top:3px dashed currentColor;opacity:.24}
+
+.stub{height:var(--stub);flex:none;display:flex;align-items:center;
+  gap:clamp(10px,2.2vmin,24px);padding:0 clamp(22px,3.4vmin,42px)}
+.stub .sec{font-family:var(--disp);font-weight:600;color:var(--soft);
+  font-size:clamp(10px,1.4vmin,16px);letter-spacing:.2em;white-space:nowrap}
+.bars{margin-left:auto;height:44%;width:clamp(90px,15%,190px);
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,
+    currentColor 5px 8px,transparent 8px 13px);opacity:.8}
+.stub .no{font-family:var(--disp);font-weight:600;color:var(--soft);
+  font-size:clamp(11px,1.6vmin,19px);letter-spacing:.1em;white-space:nowrap}
+
+.face{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:clamp(22px,3.8vmin,50px) clamp(24px,4.2vmin,56px) clamp(12px,2.2vmin,28px)}
+.say .face,.cover .face{justify-content:center}
+
+/* 머리에 붙는 알약 라벨 */
+.pill{align-self:flex-start;flex:none;padding:.42em 1.1em;border-radius:var(--md-sys-shape-corner-full);
+  background:var(--on);color:var(--card);font-family:var(--disp);font-weight:600;
+  font-size:clamp(10px,1.3vmin,15px);letter-spacing:.18em;
+  margin:0 0 clamp(14px,2.6vmin,30px)}
+
+/* 모서리에 붙는 스티커 */
+.sticker{position:absolute;right:-10px;top:-12px;z-index:3;line-height:1;
+  font-size:clamp(44px,8.6vmin,100px);transform:rotate(12deg);
+  filter:drop-shadow(0 12px 18px color-mix(in srgb, var(--md-sys-color-shadow) 26%, transparent))}
+.slide.on .sticker{animation:pop2 .6s .2s cubic-bezier(.2,1.5,.4,1) backwards}
+/* 문장 한 장짜리 카드는 아래쪽이 비어 있다. 스티커를 크게 키워 그 자리에 앉힌다 */
+.say .sticker,.cover .sticker{top:auto;bottom:clamp(72px,10.5vmin,112px);
+  right:clamp(18px,3.6vmin,46px);font-size:clamp(76px,16vmin,180px);transform:rotate(-8deg)}
+.say.on .sticker,.cover.on .sticker{animation-name:pop3}
+@keyframes pop3{from{opacity:0;transform:rotate(-46deg) scale(.3)}}
+@keyframes pop2{from{opacity:0;transform:rotate(-34deg) scale(.3)}}
+
+/* ── 숫자 칩. 한 글자씩 네모 안에 넣고 칠과 테두리를 번갈아 쓴다 ── */
+.big{display:inline-flex;align-items:center;gap:.08em;vertical-align:-.1em}
+.ch{display:inline-grid;place-items:center;min-width:.8em;padding:.04em .11em;
+  border-radius:var(--md-sys-shape-corner-large);font-family:var(--disp);font-weight:600;line-height:1.08}
+.ch.a{background:var(--on);color:var(--card)}
+.ch.b{background:var(--card);color:var(--on);box-shadow:inset 0 0 0 .08em currentColor}
+.sep{font-family:var(--disp);font-weight:600;padding:0 .04em}
+
+/* ── 표지 ── */
+.cover .big{font-size:clamp(28px,6.6vmin,92px);margin-bottom:clamp(10px,1.8vmin,22px)}
+h1{margin:0;font-family:var(--body);font-weight:900;
+  font-size:clamp(50px,12vmin,142px);line-height:1.02;letter-spacing:-.03em}
+.lede{margin:clamp(14px,2.8vmin,32px) 0 0;max-width:30ch;font-weight:500;
+  font-size:clamp(13px,2.1vmin,24px);line-height:1.55;color:var(--soft)}
+.lede b{font-weight:900;color:var(--on)}
+
+/* ── 한 장에 한 문장 ── */
+.line{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.2;
+  font-size:clamp(26px,4.4vmin,62px);max-width:15ch;text-wrap:balance}
+.line .big{margin:0 .1em}
+.line .ch,.line .sep{font-size:1.3em}
+.sub{margin:clamp(14px,2.6vmin,32px) 0 0;max-width:44ch;font-weight:500;
+  color:var(--soft);font-size:clamp(13px,1.9vmin,23px);line-height:1.6}
+.cite{margin:clamp(14px,2.4vmin,30px) 0 0;margin-top:auto;max-width:58ch;
+  font-family:var(--disp);font-weight:500;color:var(--soft);
+  font-size:clamp(9px,1.1vmin,13px);letter-spacing:.11em;line-height:1.7}
+.slide.on .line{animation:rise .55s cubic-bezier(.2,.8,.3,1) backwards}
+.slide.on .sub{animation:rise .55s .14s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* ── 슬라이드 머리 ── */
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;flex:none;
+  margin-bottom:clamp(10px,1.8vmin,22px)}
+.hd h2{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.15;
+  font-size:clamp(17px,3.1vmin,40px)}
+.hd p{margin:0;font-weight:500;color:var(--soft);font-size:clamp(10px,1.5vmin,17px)}
+.hd .cnt{margin-left:auto;font-family:var(--disp);font-weight:600;color:var(--soft);
+  font-size:clamp(13px,2.1vmin,25px)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+
+/* ── 등재 행. 아래에서 위로 쌓인다 ── */
+.rows{display:flex;flex-direction:column-reverse;flex:1;min-height:0;overflow:hidden}
+.row{--h:min(12vh,calc(56vh / var(--n)));flex:1 1 0;min-height:0;
+  display:grid;grid-template-columns:clamp(30px,4.4vmin,68px) 1fr auto;align-items:center;
+  gap:0 clamp(10px,2vmin,22px);border-bottom:1px solid var(--hair);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .34s ease,transform .44s cubic-bezier(.2,.75,.3,1)}
+.row.in{opacity:1;transform:none}
+.rk{font-family:var(--disp);font-weight:600;color:var(--soft);text-align:right;
+  white-space:nowrap;font-size:calc(var(--h) * .44)}
+.rk i{font-style:normal;font-family:var(--body);font-size:.46em;font-weight:700;margin-left:.1em}
+.rows.cnt .row{grid-template-columns:clamp(48px,7vmin,104px) 1fr auto}
+.nm{font-weight:900;letter-spacing:-.02em;line-height:1.1;font-size:calc(var(--h) * .48);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;font-weight:500;letter-spacing:0;color:var(--soft);
+  font-size:max(11px,calc(var(--h) * .18));margin-top:.22em}
+.nm u{display:inline-block;text-decoration:none;margin-left:.4em;vertical-align:.14em;
+  font-family:var(--disp);font-weight:600;letter-spacing:0;
+  background:var(--on);color:var(--card);border-radius:var(--md-sys-shape-corner-full);padding:.08em .6em;
+  font-size:max(11px,calc(var(--h) * .22))}
+.tm{font-family:var(--disp);font-weight:600;line-height:1;white-space:nowrap;
+  font-size:calc(var(--h) * .6)}
+/* 1위 한 줄만 알약 위에 올린다 */
+.row.one{--h:min(18vh,calc(76vh / var(--n)));flex:1.7 1 0;border-bottom:0;
+  background:var(--hair);border-radius:var(--md-sys-shape-corner-large-increased);
+  padding:0 clamp(12px,2vmin,24px)}
+.row.one .rk{color:var(--on)}
+.row.one .nm{font-size:calc(var(--h) * .4)}
+.row.one .tm{font-weight:700;font-size:calc(var(--h) * .54)}
+.row.in.one{animation:land .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes land{from{transform:scale(.94)}}
+
+/* 전부 둥글면 다 같은 목소리가 된다. 올해 가장 빠른 기록 한 장만 각지게 세운다 */
+.sharp .ticket,.sharp .ghost{border-radius:var(--md-sys-shape-corner-none)}
+
+/* 머티리얼 셰이프 라이브러리를 본뜬 장식 도형. 글 없는 자리에만, 한 장에 둘까지.
+   하나는 둥글고 하나는 각져야 긴장이 생긴다 */
+.deco{position:absolute;z-index:0;fill:var(--deco);pointer-events:none;overflow:visible}
+.d1{left:clamp(18px,3.4vmin,46px);bottom:calc(var(--stub) + clamp(14px,2.6vmin,34px));
+  width:clamp(120px,26vmin,280px);height:clamp(120px,26vmin,280px);transform:rotate(-12deg)}
+.d2{right:clamp(62px,12vmin,132px);top:clamp(16px,3vmin,40px);
+  width:clamp(62px,11vmin,122px);height:clamp(62px,11vmin,122px);transform:rotate(14deg)}
+/* 각진 장이라 글이 왼쪽에 몰려 있다. 도형은 오른쪽 빈자리로 보낸다 */
+.sharp .d1{left:auto;right:clamp(30px,6vmin,90px);
+  bottom:calc(var(--stub) + clamp(18px,3.4vmin,46px));
+  width:clamp(150px,32vmin,340px);height:clamp(150px,32vmin,340px)}
+.sharp .d2{right:clamp(150px,30vmin,330px);top:clamp(20px,4vmin,54px)}
+/* 표지는 글이 왼쪽 위에서 아래까지 내려온다. 둘을 서로 바꿔 빈자리로 보낸다 */
+.cover .d1{left:auto;right:clamp(30px,7vmin,90px);bottom:auto;top:clamp(66px,12vmin,142px)}
+.cover .d2{right:auto;left:clamp(24px,4.4vmin,58px);top:auto;
+  bottom:calc(var(--stub) + clamp(18px,3.4vmin,44px))}
+.slide.on .deco{animation:grow .7s .12s cubic-bezier(.2,.9,.3,1.06) backwards}
+@keyframes grow{from{opacity:0;transform:scale(.5) rotate(-42deg)}}
+
+/* ── 최고 기록 ── */
+.hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.2vmin,14px);
+  opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.hero.in{opacity:1;transform:none}
+.hero .cap{font-weight:500;color:var(--soft);letter-spacing:.04em;font-size:clamp(12px,1.9vmin,22px)}
+.hero .nmx{font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(40px,11vmin,142px)}
+.hero .tmx{font-family:var(--disp);font-weight:600;line-height:.95;letter-spacing:-.01em;
+  font-size:clamp(58px,20vmin,262px)}
+
+/* ── 이름 알약 ── */
+.roll{display:flex;flex-wrap:wrap;align-content:center;
+  gap:clamp(5px,1vmin,12px);margin-top:clamp(10px,1.8vmin,20px)}
+.roll b{font-weight:700;font-size:clamp(13px,2.3vmin,26px);
+  background:var(--hair);border-radius:var(--md-sys-shape-corner-full);padding:.18em .76em;animation:pop .5s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.roll.sm{flex:none}
+.roll.sm b{font-weight:600;font-size:clamp(11px,1.9vmin,21px)}
+.also{flex:none;margin:clamp(10px,1.9vmin,22px) 0 0;font-weight:700;color:var(--soft);
+  letter-spacing:.05em;font-size:clamp(10px,1.4vmin,16px)}
+.fin{margin:clamp(14px,2.6vmin,32px) 0 0;font-weight:900;letter-spacing:-.01em;
+  font-size:clamp(13px,2.2vmin,26px);animation:pop .6s 1.1s backwards}
+/* 이름이 70개 넘게 들어간다. --ns 는 fitNames() 가 내려 꽂는 축소 배율 */
+.names{overflow:hidden;justify-content:flex-start}
+.names .also{margin-top:calc(clamp(8px,1.5vmin,18px)*var(--ns,1));
+  font-size:calc(clamp(10px,1.4vmin,16px)*var(--ns,1))}
+.names .roll{margin-top:calc(clamp(4px,.8vmin,10px)*var(--ns,1));
+  gap:calc(clamp(4px,.8vmin,10px)*var(--ns,1))}
+.names .roll b{font-size:calc(clamp(12px,2vmin,22px)*var(--ns,1))}
+.names .fin{margin-top:calc(clamp(10px,2vmin,24px)*var(--ns,1));
+  font-size:calc(clamp(13px,2.2vmin,26px)*var(--ns,1))}
+.face:has(.names) .hd{margin-bottom:calc(clamp(10px,1.8vmin,22px)*var(--ns,1))}
+.face:has(.names) .hd h2{font-size:calc(clamp(17px,3.1vmin,40px)*var(--ns,1))}
+.face:has(.names) .hd p{font-size:calc(clamp(10px,1.5vmin,17px)*var(--ns,1))}
+.face:has(.names) .hd .cnt{font-size:calc(clamp(13px,2.1vmin,25px)*var(--ns,1))}
+
+/* ── 아래 바 ── */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:11px;
+  padding:7px clamp(18px,3.4vmin,50px);padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
+  font-family:var(--disp);font-weight:500;font-size:11px;letter-spacing:.14em;
+  color:var(--md-sys-color-on-surface-variant)}
+#pos{flex:none;min-width:5.4em}
+.nav{flex:none;display:grid;place-items:center;width:26px;height:26px;font-size:13px;line-height:1;
+  border-radius:var(--md-sys-shape-corner-full);
+  background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant)}
+.nav:hover{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.nav:disabled{opacity:.3;cursor:default;background:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface-variant)}
+/* 막대를 장 수만큼 끊었다. 한 칸이 한 장이고 눌러서 건너뛴다 */
+.track{flex:1;min-width:0;display:flex;align-items:center;gap:3px}
+.seg{flex:1 1 0;min-width:0;position:relative;height:16px;cursor:pointer}
+.seg::before,.seg::after{content:"";position:absolute;left:0;top:6px;height:4px;
+  border-radius:var(--md-sys-shape-corner-full);transition:height .2s ease,top .2s ease}
+.seg::before{right:0;background:var(--md-sys-color-outline-variant)}
+.seg::after{width:calc(var(--p,0) * 100%);background:var(--md-sys-color-primary);
+  transition:width .3s ease,height .2s ease,top .2s ease}
+.seg:hover::before{background:var(--md-sys-color-outline)}
+.seg.now::before,.seg.now::after{height:8px;top:4px}
+#fs{flex:none}
+#fs:hover{color:var(--ink)}
+/* 발표 중에는 건너뛰기 칸만 남기고 조작 버튼은 치운다 */
+:fullscreen .nav,:fullscreen #fs{display:none}
+
+@media (max-width:560px){
+  .row{grid-template-columns:clamp(24px,6vmin,38px) 1fr auto}
+  .nm small{display:none}
+  .sticker{font-size:40px;right:-4px;top:-18px}
+  .deckcard{height:min(690px,calc(100vh - 88px))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+
+<canvas id="boom"></canvas>
+<main class="stage" id="stage"></main>
+<div class="bar">
+  <span id="pos"></span>
+  <button type="button" class="nav" id="prev" aria-label="이전 장">←</button>
+  <nav class="track" id="track" aria-label="장 건너뛰기"></nav>
+  <button type="button" class="nav" id="next" aria-label="다음 장">→</button>
+  <button type="button" id="fs">전체화면</button>
+</div>
+
+<script>
+/* 대회기록 아카이브 '명예의 전당' 시트. 배열 순서가 곧 구간 내 순위다 */
+const TIERS = [
+  {n:'SUB 3', d:'3시간 미만', rows:[
+    ['이영동','2:49:18','경주마라톤'],['이영동','2:49:21','JTBC마라톤'],
+    ['하영수','2:49:40','JTBC마라톤'],['전민재','2:52:17','JTBC마라톤'],
+    ['박창균','2:55:38','JTBC마라톤'],['장성재','2:55:39','강남국제평화마라톤'],
+    ['남기석','2:56:56','JTBC마라톤'],['하영수','2:57:05','동아서울마라톤'],
+    ['전민재','2:57:05','공주백제마라톤'],['최성수','2:58:06','동아서울마라톤'],
+    ['윤홍찬','2:58:14','동아서울마라톤'],['서형관','2:58:39','춘천마라톤'],
+    ['윤홍찬','2:58:41','강남국제평화마라톤'],['윤홍찬','2:59:13','JTBC마라톤'],
+    ['김명언','2:59:23','JTBC마라톤'],['하영수','2:59:34','오사카마라톤'],
+    ['오성훈','2:59:41','동아서울마라톤'],['전민재','2:59:47','군산새만금마라톤']]},
+  {n:'SINGLE', d:'3시간 0분대', rows:[
+    ['전민재','3:00:14','동아서울마라톤'],['손태민','3:03:15','동아서울마라톤'],
+    ['이희주','3:06:46','동아서울마라톤'],['남기석','3:09:31','군산새만금마라톤']]},
+  {n:'SUB 3:30', d:'3시간 30분 미만', rows:[
+    ['윤홍찬','3:10:29','고구려마라톤'],['이재형','3:16:54','손기정마라톤'],
+    ['최현식','3:20:23','춘천마라톤'],['남기석','3:22:23','고구려마라톤'],
+    ['김대훈','3:23:51','손기정마라톤'],['김지혜','3:24:40','JTBC마라톤'],
+    ['한호규','3:25:57','군산새만금마라톤'],['한호규','3:26:43','동아서울마라톤']]},
+  {n:'SUB 4', d:'4시간 미만', rows:[
+    ['김지혜','3:32:36','군산새만금마라톤'],['이지우','3:44:24','군산새만금마라톤'],
+    ['오수호','3:46:25','JTBC마라톤'],['김희정','3:47:00','춘천마라톤'],
+    ['한태호','3:47:04','춘천마라톤'],['김명언','3:53:44','동아서울마라톤'],
+    ['송수현','3:55:56','동아서울마라톤'],['전희경','3:55:59','춘천마라톤'],
+    ['김동찬','3:56:17','동아서울마라톤'],['유혜은','3:57:03','JTBC마라톤']]},
+  {n:'SUB 5', d:'5시간 미만', rows:[
+    ['이성희','4:03:26','춘천마라톤'],['이재형','4:03:29','군산새만금마라톤'],
+    ['이재형','4:10:02','춘천마라톤'],['정준구','4:26:34','고구려마라톤'],
+    ['정동빈','4:26:34','합천벚꽃마라톤'],['전희경','4:28:45','김포한강마라톤'],
+    ['하희연','4:29:04','군산새만금마라톤'],['정슬아','4:31:09','춘천마라톤'],
+    ['하늘이','4:39:00','춘천마라톤'],['최이현','4:49:42','동아서울마라톤'],
+    ['임세연','4:59:45','JTBC마라톤'],['안지은','4:59:47','JTBC마라톤']]}
+];
+
+/* 응원요정. 개인기록 시트에서 코스가 '응요/자봉' 이고 기록이 '응요' 인 줄을 센 값.
+   자원봉사(자봉) 6회는 따로 세어 빼 두었다. 샘플 행은 제외 */
+const CHEER = [
+  ['이재형',3],['이지훈',3],['안지은',3],['임세연',3],
+  ['김지혜',2],['하늘이',2],['남기석',2],['전재철',2],['박수현',2],
+  ['정현호',1],['주장범',1],['하희연',1],['최재은',1],['정준구',1],['유혜은',1],
+  ['송수현',1],['윤영재',1],['서형관',1],['임소연',1],['양진아',1],['김명언',1]
+];
+const VOLUNTEER = 6;
+
+/* 올해 개인기록 시트에 한 줄이라도 남긴 모든 이름. 명전도 응요도 여기서 갈라진다 */
+const CREW = ['강나그네','강태연','구현우','김다년','김대훈','김동찬','김명언','김민주','김민호','김병채',
+  '김보근','김영식','김지민','김지혜','김창위','김혜미','김희정','남기석','박근아','박수현',
+  '박창균','박해정','변슬기','서성훈','서형관','손태민','송수현','안지은','양수민','양진아',
+  '오성훈','오수호','유민수','유지호','유혜은','윤영재','윤원일','윤홍찬','이동욱','이성희','이시안',
+  '이영동','이재형','이지우','이지훈','이희주','임세연','임소연','장성재','장주연','전민재',
+  '전재철','전희경','정동빈','정슬아','정준구','정현호','주장범','최성수','최수빈','최이현',
+  '최재은','최지웅','최현식','하늘이','하영수','하희연','한동수','한태호','한호규','허정우','홍지민'];
+const YEAR = 2026, FULL = 42.195;
+
+const ALL = TIERS.flatMap(t => t.rows.map(([name,time,race],i) => ({name,time,race,tier:t,rank:i+1})));
+const secs = t => t.split(':').reduce((a,b) => a*60 + +b, 0);
+const COUNT = ALL.reduce((m,e) => (m[e.name] = (m[e.name]||0)+1, m), {});
+const best = ALL.reduce((a,b) => secs(a.time) < secs(b.time) ? a : b);
+const people = Object.keys(COUNT);
+/* 마무리 명단은 가나다순. 기록 순으로 깔면 보는 쪽에서는 순서가 없는 것처럼 보인다 */
+const roll = [...people].sort((a,b) => a.localeCompare(b,'ko'));
+/* 구간 슬라이드와 같은 규칙. 배열 0번이 1위고, 아래에서 위로 쌓이며 1위가 마지막에 올라온다 */
+const bestTime = (n) => ALL.filter(e => e.name === n).reduce((a,b) => secs(a.time) < secs(b.time) ? a : b).time;
+const repeat = people.filter(n => COUNT[n] > 1)
+  .sort((a,b) => COUNT[b]-COUNT[a] || secs(bestTime(a))-secs(bestTime(b)));
+const totSec = ALL.reduce((s,e) => s + secs(e.time), 0);
+const hours = Math.round(totSec / 3600);
+
+/* 구간 안에서 같은 사람이 여러 번 올랐으면 가장 좋은 기록 한 줄만 남기고 횟수를 적는다.
+   위의 ALL 은 손대지 않는다. 거리와 시간 같은 합계는 기록 전부를 세야 한다 */
+const bestOf = (rows) => {
+  const seen = new Map();
+  rows.forEach(([name,time,race]) => {
+    const cur = seen.get(name);
+    if (!cur) seen.set(name, {name, time, race, n:1});
+    else { cur.n++; if (secs(time) < secs(cur.time)) { cur.time = time; cur.race = race; } }
+  });
+  return [...seen.values()].sort((a,b) => secs(a.time) - secs(b.time));
+};
+TIERS.forEach(t => t.uniq = bestOf(t.rows));
+
+/* 숫자로 본 시즌. 모두 위 기록에서 바로 계산한다. 기록이 바뀌면 숫자도 따라 바뀐다 */
+const KM = ALL.length * FULL;                 // 완주 기록 수 x 풀코스
+const SEOUL_BUSAN = 400;                      // 서울~부산 편도 km (경부고속도로)
+const STRIDE = 1.2;                           // 평균 보폭 m
+const mmss = (s) => Math.floor(s/60) + ':' + String(Math.round(s%60)).padStart(2,'0');
+const hhmmss = (s) => Math.floor(s/3600) + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+const raceCnt = ALL.reduce((m,e) => (m[e.race] = (m[e.race]||0)+1, m), {});
+const topRace = Object.entries(raceCnt).sort((a,b) => b[1]-a[1])[0];
+const sub3 = ALL.filter(e => secs(e.time) < 3*3600).length;
+const cheerTot = CHEER.reduce((s,[,c]) => s + c, 0);
+const cheerTop = CHEER.filter(([,c]) => c > 1);   // 많이 나온 순. 0번이 1위
+const cheerOnce = CHEER.filter(([,c]) => c === 1).map(([n]) => n);
+const ko = (a,b) => a.localeCompare(b,'ko');
+const cheerNames = CHEER.map(([n]) => n).sort(ko);
+/* 올해 개인기록 시트에 완주 기록이 한 줄도 없고 응요로만 나온 사람. 이 둘만 출발선에 선 적이 없다 */
+const CHEER_ONLY = ['박수현','양진아'];
+/* 올해 대회에 한 번이라도 나간 사람. 명예의 전당 등재 여부는 안 따진다.
+   10K 나 하프로만 뛴 사람도 대회에 나간 사람이다.
+   응원요정과 겹쳐도 된다. 뛰고 또 응원한 사람은 양쪽에 다 올라야 한다 */
+const racers = CREW.filter(n => !CHEER_ONLY.includes(n)).sort(ko);
+
+const days = (totSec/86400).toFixed(1);
+const steps = Math.round(KM*1000/STRIDE/10000);
+const races = new Set(ALL.map(e => e.race)).size;
+
+const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+
+/* 슬라이드 한 장이 티켓 한 장이다. 뒤에 깔리는 색 카드, 뜯는 점선, 바코드까지 여기서 붙인다.
+   색과 스티커와 번호는 아래에서 순서대로 꽂는다 */
+const card = (sec, inner, cls) => `
+  <section class="slide ${cls || ''}" data-sec="${sec}">
+    <div class="deckcard">
+      <i class="ghost g2"></i><i class="ghost g1"></i>
+      <div class="ticket">
+        <div class="face">${inner}</div>
+        <i class="tear"></i>
+        <div class="stub"><span class="sec">${sec}</span><i class="bars"></i><span class="no"></span></div>
+      </div>
+      <b class="sticker"></b>
+    </div>
+  </section>`;
+
+/* 100x100 안에 그리는 도형들. 꽃잎 n 개짜리 둥근 모양과 꼭짓점 n 개짜리 각진 모양 */
+const pt = (r,a) => (50 + r*Math.cos(a)).toFixed(1) + ' ' + (50 + r*Math.sin(a)).toFixed(1);
+const flower = (n,r,bulge) => [...Array(n)].map((_,i) => {
+  const a0 = 2*Math.PI*i/n, a1 = 2*Math.PI*(i+1)/n;
+  return (i ? '' : 'M' + pt(r,a0)) + 'Q' + pt(bulge,(a0+a1)/2) + ' ' + pt(r,a1);
+}).join('') + 'Z';
+const poly = (n,r,rot) => 'M' + [...Array(n)].map((_,i) => pt(r, 2*Math.PI*i/n + rot)).join('L') + 'Z';
+const star = (n,r1,r2) => 'M' + [...Array(n*2)].map((_,i) => pt(i % 2 ? r2 : r1, Math.PI*i/n - Math.PI/2)).join('L') + 'Z';
+const ROUND = [flower(8,30,52), flower(4,24,54), flower(12,38,50), flower(6,32,52)];
+const SHARP = [poly(3,48,-Math.PI/2), poly(4,48,-Math.PI/2), star(12,50,33), poly(6,46,-Math.PI/2)];
+
+/* 숫자는 한 글자씩 칩에 넣는다. 칠한 칩과 테두리 칩이 번갈아 나온다 */
+const chips = (v) => '<span class="big">' + [...String(v)].map((c,i) =>
+  /[0-9]/.test(c) ? `<span class="ch ${i % 2 ? 'b' : 'a'}">${c}</span>` : `<span class="sep">${c}</span>`
+).join('') + '</span>';
+const head = (t,d,c) => `<div class="hd"><h2>${t}</h2><p>${d}</p><span class="cnt">${c}</span></div>`;
+const rowsOf = (t) => t.uniq.map((e,i) => `
+  <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${t.uniq.length}" ${i === 0 && t.n === 'SUB 3' ? 'data-boom="1"' : ''}>
+    <div class="rk">${i+1}</div>
+    <div class="nm">${e.name}${e.n > 1 ? `<u>${e.n}회</u>` : ''}<small>${YEAR} ${e.race}</small></div>
+    <div class="tm">${e.time}</div>
+  </div>`).reverse().join('');
+
+/* Recap 식 한 문장 카드. 숫자는 문장 밖이 아니라 문장 안에 있어야 읽힌다 */
+const say = (fig,tag,line,sub,cite) => card(tag, `
+     <span class="pill">FIG. ${fig} / ${tag}</span>
+     <p class="line">${line}</p>
+     <p class="sub">${sub}</p>
+     <p class="cite">${cite}</p>`, 'say');
+const SRC = `출처 / GSRC 대회기록 아카이브 ${YEAR} 명예의 전당`;
+const KNUM = ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
+const kno = (n) => KNUM[n] || n;
+const num = (n,u='') => `<span class="nw"><b data-to="${n}">${chips(0)}</b>${u}</span>`;
+
+/* 슬라이드. 발표 순서는 넓은 구간에서 시작해 SUB 3 으로 올라간다 */
+const deck = [
+  card(`${YEAR} 시즌`, `
+     <span class="pill">GSRC / ${YEAR} SEASON</span>
+     ${chips(YEAR)}
+     <h1>명예의<br>전당</h1>
+     <p class="lede">한 해 동안 우리가 함께 달린 기록을 모았습니다.</p>`, 'cover'),
+
+  say('01','등재 기록',
+      `올해 ${num(ALL.length,'개')}의 완주 기록을 남겼습니다.`,
+      `${people.length}명이 ${races}개 대회에 참가했습니다. 가장 많은 인원이 함께한 대회는 ${topRace[0]}으로, ${topRace[1]}명이 출전했습니다.`,
+      SRC),
+
+  say('02','누적 거리',
+      `모두 합쳐 ${num(Math.round(KM),'km')}를 달렸습니다.`,
+      `서울에서 부산까지 약 ${Math.floor(KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다. 걸음으로 환산하면 약 ${steps}만 걸음입니다.`,
+      `완주 기록 ${ALL.length}개 × 42.195km / 훈련 거리는 제외한 값입니다.`),
+
+  say('03','누적 시간',
+      `완주에 걸린 시간은 총 ${num(hours,'시간')}입니다.`,
+      `모두 합치면 약 ${days}일. ${ALL.length}번의 레이스에 쏟은 시간입니다.`,
+      `기록 ${ALL.length}개의 공식 기록 합계`),
+
+  say('04','평균 페이스',
+      `전체 평균 페이스는 <span class="nw">${chips(mmss(totSec/(ALL.length*FULL)))}/km</span>입니다.`,
+      `${ALL.length}개 기록을 거리와 시간 기준으로 합산해 계산했습니다. 평균 완주 시간은 ${hhmmss(Math.round(totSec/ALL.length))}입니다.`,
+      `총 시간 ÷ 총 거리 / 기록 ${ALL.length}개 전체 기준`),
+
+  say('05','3시간의 벽',
+      `3시간 이내에 결승선을 통과한 기록은 ${num(sub3,'개')}입니다.`,
+      `전체 ${ALL.length}개 기록 중 ${sub3}개. ${kno(Math.round(ALL.length/sub3))} 번의 완주 중 한 번꼴입니다.`,
+      SRC),
+
+  ...[...TIERS].reverse().map(t => card(t.n, `
+     ${head(t.n, t.d, t.uniq.length + '명')}
+     <div class="body"><div class="rows">${rowsOf(t)}</div></div>`)),
+
+  card('다회 등재', `
+     ${head('한 시즌에 여러 차례 이름을 올린 크루원들', '', repeat.length + '명')}
+     <div class="body"><div class="rows cnt">
+       ${repeat.map((n,i) => `
+         <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${repeat.length}">
+           <div class="rk">${COUNT[n]}<i>회</i></div>
+           <div class="nm">${n}<small>${ALL.filter(e => e.name === n).map(e => e.tier.n).join(' / ')}</small></div>
+           <div class="tm">${bestTime(n)}</div>
+         </div>`).reverse().join('')}
+     </div></div>`),
+
+  card('최고 기록', `
+     ${head('올해 가장 빠른 완주 기록', '', 'BEST')}
+     <div class="body"><div class="hero rv" data-boom="1">
+       <div class="cap">${YEAR} ${best.race} / ${best.tier.n} 1위</div>
+       <div class="nmx">${best.name}</div>
+       <div class="tmx">${best.time}</div>
+     </div></div>`, 'sharp'),
+
+  say('06','주로 밖',
+      `올해 응원과 봉사로 ${num(cheerTot,'번')} 함께했습니다.`,
+      `${CHEER.length}명이 총 ${cheerTot}번 응원에 나섰고, 자원봉사로 함께한 날도 ${VOLUNTEER}번 있었습니다. 출발선과 결승선 밖에서도 많은 크루원이 함께했습니다.`,
+      `개인기록 시트에서 코스가 '응요'로 표기된 기록 기준 / 자원봉사 ${VOLUNTEER}회는 별도 집계`),
+
+  card('응원요정', `
+     ${head('올해의 응원요정', '경기장 밖에서 선수들을 응원한 크루원들입니다. 응원 횟수가 많은 순서로 정리했습니다.', cheerTot + '회 / ' + CHEER.length + '명')}
+     <div class="body">
+       <div class="rows cnt">
+         ${cheerTop.map(([n,c],i) => `
+           <div class="row rv ${i === 0 ? 'one' : ''}" style="--n:${cheerTop.length}">
+             <div class="rk">${c}<i>회</i></div>
+             <div class="nm">${n}</div>
+           </div>`).reverse().join('')}
+       </div>
+       <p class="also">한 번씩 응원에 함께한 ${cheerOnce.length}명</p>
+       <div class="roll sm">${cheerOnce.map((n,i) => `<b style="animation-delay:${i*45}ms">${n}</b>`).join('')}</div>
+     </div>`),
+
+  card('전체 명단', `
+     ${head('올해 함께한 사람들', `대회 기록뿐 아니라 GSRC와 함께한 모든 사람을 담았습니다. 올해 한 번이라도 함께한 크루원 전부, 가나다순입니다.`, CREW.length + '명')}
+     <div class="body names">
+       <p class="also">대회에 나간 ${racers.length}명</p>
+       <div class="roll">${racers.map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>
+       <p class="also">응원으로 함께한 ${cheerNames.length}명</p>
+       <div class="roll">${cheerNames.map((n,i) => `<b style="animation-delay:${(racers.length+i)*32}ms">${n}</b>`).join('')}</div>
+       <p class="fin">${YEAR+1} 시즌에도 함께 달려요.</p>
+     </div>`)
+];
+
+const stage = document.getElementById('stage');
+const slides = deck.map(h => { const s = el(h); stage.append(s); return s; });
+/* 어느 장에 어느 색 롤을 쓸지. 옆 장과 겹치지 않게 짰다.
+   SUB 3 가 primary 보라로 올라오고, 최고 기록은 inverse-surface 로 혼자 어둡다 */
+const HUES  = [1,2,5,7,6,4,0,5,6,1,2,0,3,4,6,0];
+const STICK = ['\u{1F3C6}','\u{1F3C1}','\u{1F30F}','\u23F1\uFE0F','\u{1F45F}','\u{1F525}',
+               '\u{1F4AA}','\u26A1','\u{1F680}','\u{1F48E}','\u{1F451}','\u{1F501}',
+               '\u{1F947}','\u{1F4E3}','\u{1F380}','\u{1F389}'];
+slides.forEach((s,i) => {
+  s.classList.add('h' + HUES[i % HUES.length]);
+  s.querySelector('.sticker').textContent = STICK[i % STICK.length];
+  s.querySelector('.no').textContent = 'NO. ' + String(i+1).padStart(2,'0');
+  /* 장식 도형은 글이 없는 장에만 깐다. 명단과 기록 표는 이미 빽빽해서 더 얹으면 잡음이다 */
+  if (s.matches('.say, .cover, .sharp')) s.querySelector('.ticket').insertAdjacentHTML('afterbegin',
+    `<svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><path d="${ROUND[i % ROUND.length]}"/></svg>
+     <svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHARP[i % SHARP.length]}"/></svg>`);
+});
+const items = slides.map(s => [...s.querySelectorAll('.rv')]);
+let si = 0, step = 0;
+
+/* 아래 막대를 장 수만큼 칸으로 나눈다. 칸 하나가 장 하나고, 누르면 그 장으로 간다 */
+const track = document.getElementById('track');
+const segs = slides.map((s,i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'seg';
+  b.title = b.ariaLabel = (i+1) + '. ' + s.dataset.sec;
+  b.addEventListener('click', e => { e.stopPropagation(); go(i, true); });
+  track.append(b);
+  return b;
+});
+/* 건너뛴 장은 펼친 채로 보여준다. 접힌 채로 가면 빈 카드만 뜬다 */
+function go(i, full){
+  si = Math.max(0, Math.min(slides.length-1, i));
+  step = full ? items[si].length : 0;
+  show(false);
+}
+
+function show(fire){
+  slides.forEach((s,i) => s.classList.toggle('on', i === si));
+  items[si].forEach((it,i) => {
+    const on = i < step;
+    if (on && !it.classList.contains('in') && fire && it.dataset.boom) burst();
+    it.classList.toggle('in', on);
+  });
+  segs.forEach((b,i) => {
+    b.style.setProperty('--p', i < si ? 1 : i > si ? 0 : (items[si].length ? step/items[si].length : 1));
+    b.classList.toggle('now', i === si);
+  });
+  document.getElementById('prev').disabled = si === 0 && step === 0;
+  document.getElementById('next').disabled = si === slides.length-1 && step === items[si].length;
+  document.getElementById('pos').textContent = String(si+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+  countUp(slides[si]);   // 숫자 슬라이드가 둘이라 현재 장만 보고 올린다
+  fitNames(slides[si]);
+}
+function next(){
+  if (step < items[si].length) step++;
+  else if (si < slides.length-1) { si++; step = 0; }
+  else return;
+  show(true);
+}
+function prev(){
+  if (step > 0) step--;
+  else if (si > 0) { si--; step = items[si].length; }
+  else return;
+  show(false);
+}
+
+/* 숫자 올리기. 슬라이드에 처음 들어올 때 한 번만 */
+function countUp(slide){
+  if (slide.dataset.counted) return;
+  slide.dataset.counted = '1';
+  slide.querySelectorAll('[data-to]').forEach(b => {
+    const to = +b.dataset.to, t0 = performance.now(), dur = 900;
+    (function tick(now){
+      const p = Math.min(1, (now-t0)/dur), e = 1 - Math.pow(1-p, 3);
+      b.innerHTML = chips(Math.round(to*e).toLocaleString('ko-KR'));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+
+/* 마지막 장은 이름 70여 개가 들어간다. 화면을 넘기면 아래쪽 이름이 소리 없이 잘린다.
+   한 명도 빠지지 않는 게 이 장의 전부라서, 다 들어갈 때까지 글자와 간격을 같이 줄인다 */
+function fitNames(slide){
+  const n = slide.querySelector('.names');
+  if (!n) return;
+  const face = n.closest('.face');
+  for (let s = 1; s > .3; s -= .03){
+    face.style.setProperty('--ns', s);
+    if (n.scrollHeight <= n.clientHeight) return;
+  }
+}
+addEventListener('resize', () => fitNames(slides[si]));
+
+/* 금박 폭죽. 1위가 올라오는 순간에만 터진다 */
+const cv = document.getElementById('boom'), cx = cv.getContext('2d');
+let bits = [], raf = 0;
+const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener('resize', fit); fit();
+function burst(){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const css = getComputedStyle(document.documentElement);
+  const tone = ['primary','secondary','tertiary','primary-container','secondary-container','tertiary-container']
+    .map(r => css.getPropertyValue('--md-sys-color-' + r).trim());
+  for (let i = 0; i < 160; i++) bits.push({
+    x: innerWidth*(.15+Math.random()*.7), y: innerHeight*1.02,
+    vx: (Math.random()-.5)*9, vy: -(13+Math.random()*13),
+    w: 4+Math.random()*7, h: 8+Math.random()*12, a: Math.random()*6.3,
+    va: (Math.random()-.5)*.3, c: tone[i % tone.length]
+  });
+  if (!raf) raf = requestAnimationFrame(step1);
+}
+function step1(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits = bits.filter(b => b.y < cv.height + 60);
+  bits.forEach(b => {
+    b.vy += .42; b.x += b.vx; b.y += b.vy; b.a += b.va;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.a);
+    cx.fillStyle = b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore();
+  });
+  raf = bits.length ? requestAnimationFrame(step1) : 0;
+}
+
+addEventListener('keydown', e => {
+  if (['ArrowRight',' ','PageDown','Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0, false); }
+  else if (e.key === 'End') { e.preventDefault(); go(slides.length-1, true); }
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+});
+document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
+document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); next(); });
+stage.addEventListener('click', e => (e.clientX < innerWidth*.25 ? prev() : next()));
+let tx = 0;
+addEventListener('touchstart', e => tx = e.changedTouches[0].clientX, {passive:true});
+addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) (d < 0 ? next() : prev());
+}, {passive:true});
+
+function toggleFs(){
+  const r = document.documentElement;
+  (document.fullscreenElement ? document.exitFullscreen() : r.requestFullscreen?.())?.catch(() => {});
+}
+document.getElementById('fs').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
+
+show(false);
+</script>
