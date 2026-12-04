@@ -305,6 +305,25 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .slide.on .deco{animation:grow .7s .12s cubic-bezier(.2,.9,.3,1.06) backwards}
 @keyframes grow{from{opacity:0;transform:scale(.5) rotate(-42deg)}}
 
+/* ── 배경 꾸밈 도형 ── 티켓 뒤 바탕에 깔리고 끝없이 돈다. 돌기·숨쉬기·떠다니기를
+   rotate / scale / translate 개별 속성에 따로 걸어 서로 덮어쓰지 않고 겹친다 */
+.bgz{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgz svg{position:absolute;overflow:visible;width:var(--s);height:var(--s);opacity:var(--o,.7);
+  animation:bzspin var(--t) linear infinite var(--dir,normal),
+            bzzoom var(--z) ease-in-out infinite alternate,
+            bzfloat var(--f) ease-in-out infinite alternate;
+  animation-delay:var(--dl,0s)}
+@keyframes bzspin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes bzzoom{from{scale:.78}to{scale:1.18}}
+@keyframes bzfloat{from{translate:0 -14px}to{translate:10px 16px}}
+/* 티켓 안 도형도 등장한 뒤 계속 돈다 */
+.slide.on .deco{animation:grow .7s .12s cubic-bezier(.2,.9,.3,1.06) backwards,
+  dspin 46s linear .9s infinite, dzoom 5.5s ease-in-out .9s infinite alternate}
+.slide.on .deco.d2{animation-duration:.7s,30s,4.2s;animation-direction:normal,reverse,alternate}
+@keyframes dspin{to{rotate:360deg}}
+@keyframes dzoom{from{scale:1}to{scale:1.12}}
+@media (prefers-reduced-motion:reduce){.bgz svg,.slide.on .deco{animation:none}}
+
 /* ── 최고 기록 ── */
 .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.2vmin,14px);
   opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
@@ -518,6 +537,7 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 </style>
 
 <canvas id="boom"></canvas>
+<div class="bgz" id="bgz" aria-hidden="true"></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="덱">
   <button type="button" role="tab" data-k="hof">명예의 전당</button>
   <button type="button" role="tab" data-k="cal">일정</button>
@@ -682,6 +702,21 @@ const poly = (n,r,rot) => 'M' + [...Array(n)].map((_,i) => pt(r, 2*Math.PI*i/n +
 const star = (n,r1,r2) => 'M' + [...Array(n*2)].map((_,i) => pt(i % 2 ? r2 : r1, Math.PI*i/n - Math.PI/2)).join('L') + 'Z';
 const ROUND = [flower(8,30,52), flower(4,24,54), flower(12,38,50), flower(6,32,52)];
 const SHARP = [poly(3,48,-Math.PI/2), poly(4,48,-Math.PI/2), star(12,50,33), poly(6,46,-Math.PI/2)];
+
+/* 배경 꾸밈 도형. 화면 가장자리에 흩어 티켓 글자를 가리지 않는다.
+   [모양, 색, 크기, left%, top%, 회전 주기, 숨 주기, 떠다님 주기] */
+document.getElementById('bgz').innerHTML = [
+  [ROUND[0],'#c7acff','clamp(150px,22vmin,300px)', -4,  4, 38, 6.0, 7.0],
+  [SHARP[2],'#ffc02e','clamp(90px,13vmin,170px)',  86,  -3, 24, 4.6, 5.5],
+  [ROUND[1],'#a8ecd7','clamp(130px,19vmin,250px)', 90, 62, 44, 7.2, 6.3],
+  [SHARP[0],'#ff8ab4','clamp(70px,10vmin,130px)',   3, 74, 20, 3.8, 4.8],
+  [ROUND[2],'#ffb0b2','clamp(100px,14vmin,190px)', 46, 86, 52, 5.4, 8.0],
+  [SHARP[1],'#b4d5ff','clamp(60px,8vmin,110px)',   60, -2, 28, 4.2, 5.2],
+  [SHARP[3],'#ffe09a','clamp(80px,11vmin,140px)',  -2, 40, 34, 6.6, 6.8],
+  [ROUND[3],'#8f5cf7','clamp(50px,6vmin,90px)',    96, 30, 18, 3.4, 4.4],
+].map(([d,c,sz,x,y,t,z,f],i) =>
+  `<svg viewBox="0 0 100 100" style="--s:${sz};left:${x}%;top:${y}%;fill:${c};--t:${t}s;--z:${z}s;--f:${f}s;--dl:${-i*1.7}s${i%2?';--dir:reverse':''}"><path d="${d}"/></svg>`
+).join('');
 
 /* 숫자는 한 글자씩 칩에 넣는다. 칠한 칩과 테두리 칩이 번갈아 나온다 */
 const chips = (v) => '<span class="big">' + [...String(v)].map((c,i) =>
