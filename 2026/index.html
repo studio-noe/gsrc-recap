@@ -565,11 +565,8 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   transition:width .3s ease,height .2s ease,top .2s ease}
 .seg:hover::before{background:var(--md-sys-color-outline)}
 .seg.now::before,.seg.now::after{height:8px;top:4px}
-#fs{flex:none}
-#fs[hidden]{display:none}
-#fs:hover{color:var(--ink)}
 /* 발표 중에는 건너뛰기 칸만 남기고 조작 버튼은 치운다 */
-:fullscreen .nav,:fullscreen #fs{display:none}
+:fullscreen .nav{display:none}
 
 @media (max-width:560px){
   /* 폰에서는 막대 숫자 뒤 단위를 뗀다. 막대 9개면 이웃 숫자와 붙는다 */
@@ -629,7 +626,6 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   <button type="button" class="nav" id="prev" aria-label="이전 장">←</button>
   <nav class="track" id="track" aria-label="장 건너뛰기"></nav>
   <button type="button" class="nav" id="next" aria-label="다음 장">→</button>
-  <button type="button" id="fs">전체화면</button>
 </div>
 
 <script>
@@ -1490,7 +1486,6 @@ addEventListener('keydown', e => {
   else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') { e.preventDefault(); go(0, false); }
   else if (e.key === 'End') { e.preventDefault(); go(slides.length-1, true); }
-  else if (e.key === 'f' || e.key === 'F') toggleFs();
 });
 document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
 document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); next(); });
@@ -1528,16 +1523,6 @@ addEventListener('touchend', e => {
   if (Math.abs(d) > 50) (d < 0 ? next() : prev());
 }, {passive:true});
 
-/* 전체화면. 아이폰 사파리처럼 전체화면을 지원하지 않는 곳에서는 버튼을 숨긴다 */
-const fsBtn = document.getElementById('fs');
-const FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-if (!FS_OK) fsBtn.hidden = true;
-function toggleFs(){
-  const r = document.documentElement, d = document;
-  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen?.() || d.webkitExitFullscreen?.())?.catch?.(() => {});
-  else (r.requestFullscreen?.() || r.webkitRequestFullscreen?.())?.catch?.(() => {});
-}
-fsBtn.addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
 
 /* 공유 : 지금 보이는 장(카드)을 PNG 로 떠서 공유 시트에 올린다. 공유 시트가 없으면 내려받는다.
    캡처 라이브러리는 처음 누를 때만 불러온다. iOS 는 캡처가 길어지면 탭 직후 권한이 풀려
