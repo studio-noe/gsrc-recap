@@ -174,6 +174,25 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .sub b{color:var(--on);font-weight:800}
 .sub{text-wrap:pretty}
 /* 꼭지 숫자 칸. 문장 아래에 크게 세운다 */
+/* 거리 비유를 노선으로 그린다. 장이 열리면 서울에서 선이 그어지고, 끝에 도착지 핀이 튄다 */
+.route{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:.6em;
+  margin:clamp(4px,1.2vmin,14px) 0 0;font-weight:800;font-size:clamp(12px,2vmin,22px)}
+.route svg{width:100%;height:clamp(30px,6.5vmin,72px);overflow:visible}
+.route path{fill:none;stroke-linecap:round}
+.route .rt-bg{vector-effect:non-scaling-stroke}
+.route .rt-bg{stroke:color-mix(in srgb, var(--on) 22%, transparent);stroke-width:2;stroke-dasharray:2 7}
+.route .rt-go{stroke:var(--on);stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .route .rt-go{animation:rtdraw 1.8s .5s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes rtdraw{to{stroke-dashoffset:0}}
+.route .rt-a,.route .rt-b{display:flex;flex-direction:column;align-items:center;line-height:1.1;white-space:nowrap}
+.route .rt-a::before,.route .rt-b::before{content:'';width:.7em;height:.7em;border-radius:50%;background:var(--on);margin-bottom:.35em}
+.route .rt-b::before{content:'\1F4CD';width:auto;height:auto;background:none;font-size:1.6em;margin-bottom:.1em}
+.route .rt-b{transform-origin:50% 100%;opacity:0}
+.slide.on .route .rt-b{animation:rtpin .6s 2.2s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes rtpin{from{opacity:0;transform:translateY(-30%) scale(.4)}to{opacity:1;transform:none}}
+.route small{display:block;font-weight:500;font-size:.72em;color:var(--soft);margin-top:.15em}
+@media (max-height:650px){.route{display:none}}
+@media (prefers-reduced-motion:reduce){.route .rt-go{stroke-dashoffset:0}.route .rt-b{opacity:1}.slide.on .route .rt-go,.slide.on .route .rt-b{animation:none}}
 .facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42%),1fr));
   gap:clamp(8px,1.4vmin,14px);margin:clamp(16px,3vmin,34px) 0 0;max-width:100%}
 .fact{min-width:0;padding:clamp(12px,2vmin,20px) clamp(14px,2.2vmin,22px);
@@ -289,7 +308,7 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .roll.sm{flex:none}
 /* 기부자 명단처럼 이름만 있는 장은 칩을 크게, 가운데로 */
 .roll.lg{flex:1;justify-content:center;gap:clamp(8px,1.6vmin,18px)}
-.roll.lg b,.names .roll.lg b{font-size:clamp(18px,4.4vmin,46px);padding:.2em .8em}
+.roll.lg b,.names .roll.lg b{font-size:clamp(18px,4.4vmin,46px);padding:.2em .8em;box-sizing:border-box;min-width:4.7em;text-align:center}
 /* 아직 받지 못한 값 자리 */
 .tbd{font-weight:900;border-radius:var(--md-sys-shape-corner-extra-small);box-shadow:0 0 0 .12em color-mix(in srgb, var(--on) 14%, transparent);
   background:color-mix(in srgb, var(--on) 14%, transparent);color:var(--on)}
@@ -416,6 +435,15 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   20%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(var(--r))}
   100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-260%) scale(.9) rotate(calc(var(--r) * 2))}}
 
+/* ── 우상단 공유. 지금 장을 이미지로 떠서 공유 시트로 보낸다(안 되면 내려받기) ── */
+.share{position:fixed;z-index:31;right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;gap:.4em;height:34px;padding:0 .95em 0 .8em;border-radius:var(--md-sys-shape-corner-full);
+  font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap;background:#3a363d;color:#fff}
+.share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.share:disabled{opacity:.6;cursor:progress}
+.share.ready{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+@media (max-width:560px){.share{padding:0;width:34px;justify-content:center}.share b{display:none}}
+
 /* ── 위 탭. 시트 탭 하나가 덱 하나다 ── */
 .tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
   top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:3px;padding:3px;
@@ -502,6 +530,7 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   <button type="button" role="tab" data-k="cal">일정</button>
   <button type="button" role="tab" data-k="ch">챌린지</button>
 </nav>
+<button type="button" class="share" id="share" aria-label="이 장을 이미지로 공유"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><b>공유</b></button>
 <main class="stage" id="stage"></main>
 <div class="bar">
   <span id="pos"></span>
@@ -688,10 +717,16 @@ const rowsOf = (t) => t.uniq.map((e,i) => `
 const NUMRE = /(\d[\d,.:]*(?:\s?(?:명|건|번|회차|회|개|km|시간|일|월|만|%))?)([^\s\d]*)(?:(\s)([^\s\d][^\s]*))?/g;
 const numWrap = (m,n,att,sp,nx) => `<span class="nw"><b>${n}</b>${att}${sp || ''}${nx || ''}</span>`;
 const fact = ([v,u,l],i) => `<div class="fact" style="--i:${i}"><b>${v}${u ? `<small>${u}</small>` : ''}</b><span>${l}</span></div>`;
-const say = (fig,tag,line,sub,cite,facts) => card(tag, `
+/* 노선 그림. 출발지 → 도착지 아치 */
+const route = (a, b, bsub) => `<div class="route" aria-hidden="true">
+  <span class="rt-a">${a}</span>
+  <svg viewBox="0 0 600 100" preserveAspectRatio="none"><path class="rt-bg" d="M4 96 Q300 -40 596 96"/><path class="rt-go" pathLength="1" d="M4 96 Q300 -40 596 96"/></svg>
+  <span class="rt-b">${b}<small>${bsub}</small></span></div>`;
+const say = (fig,tag,line,sub,cite,facts,extra='') => card(tag, `
      <span class="pill">FIG. ${fig} / ${tag}</span>
      <p class="line">${line}</p>
      <p class="sub">${sub.replace(NUMRE, numWrap)}</p>
+     ${extra}
      ${facts ? `<div class="facts">${facts.map(fact).join('')}</div>` : ''}
      <p class="cite">${cite}</p>`, 'say');
 const SRC = `출처 / GSRC 대회기록 아카이브 ${YEAR} 명예의 전당`;
@@ -998,9 +1033,10 @@ const CH = [
 
   say('01','챌린지 거리',
       `${CH_MON.length}번의 챌린지에서 총 ${num(Math.round(CH_KM),'km')}를 달렸습니다.`,
-      `3월부터 11월까지, 2주씩 진행한 누적거리 챌린지에서 목표를 달성한 회차의 총거리입니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
+      `3월부터 11월까지, 2주씩 진행한 누적거리 챌린지에서 목표를 달성한 회차의 총거리입니다. 서울에서 캐나다 토론토까지 갈 수 있는 거리입니다.`,
       SRC3 + ' / 목표를 달성한 회차만 합산',
-      [[CH_MON.length,'회','챌린지'],[CH_PPL,'명','참가한 크루원'],[CH_TRY,'번','도전']]),
+      [[CH_MON.length,'회','챌린지'],[CH_PPL,'명','참가한 크루원'],[CH_TRY,'번','도전']],
+      route('서울','토론토','직선 약 10,600km')),
 
   say('02','달성',
       `${CH_PPL}명이 ${CH_TRY}번 도전해, 그중 ${num(CH_WIN,'번')} 목표를 달성했습니다.`,
@@ -1013,7 +1049,7 @@ const CH = [
      <div class="body">${cols(CH_MON.map(([m,km]) => [m + '월', Math.round(km)]), 'km')}</div>`),
 
   card('회차별 참여', `
-     ${head('회차별 참여자', `6월과 8월에 ${Math.max(...CH_MON.map(m => m[2]))}명으로 가장 많은 크루원이 참여했습니다. 회차마다 평균 ${Math.round(CH_TRY/CH_MON.length)}명이 함께했습니다.`, '연 ' + CH_TRY + '명')}
+     ${head('회차별 참여자', `6월과 8월에 ${Math.max(...CH_MON.map(m => m[2]))}명으로 가장 많은 크루원이 참여했습니다. 회차마다 평균 ${Math.round(CH_TRY/CH_MON.length)}명이 함께했습니다.`, '참여 ' + CH_TRY + '회')}
      <div class="body">${cols(CH_MON.map(([m,,p]) => [m + '월', p]), '명')}</div>`),
 
   card('챌린지 누적', `
@@ -1291,6 +1327,48 @@ function toggleFs(){
   (document.fullscreenElement ? document.exitFullscreen() : r.requestFullscreen?.())?.catch(() => {});
 }
 document.getElementById('fs').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
+
+/* 공유 : 지금 보이는 장(카드)을 PNG 로 떠서 공유 시트에 올린다. 공유 시트가 없으면 내려받는다.
+   캡처 라이브러리는 처음 누를 때만 불러온다. iOS 는 캡처가 길어지면 탭 직후 권한이 풀려
+   share() 를 거절하므로, 그때는 만든 이미지를 쥐고 있다가 한 번 더 누르면 바로 보낸다 */
+const shareBtn = document.getElementById('share');
+const shareLbl = shareBtn.querySelector('b');
+let msLib = null, shot = null;
+const loadMS = () => msLib || (msLib = new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = 'vendor/modern-screenshot.js';
+  s.onload = () => ok(window.modernScreenshot); s.onerror = e => { msLib = null; no(e); };
+  document.head.append(s);
+}));
+const shotKey = () => slides[si];   // 탭을 바꾸면 장 요소가 새로 지어지므로 요소로 비교한다
+function shareReset(){ shot = null; shareBtn.classList.remove('ready'); shareLbl.textContent = '공유'; }
+async function sendShot(f){
+  if (navigator.canShare?.({files:[f]})) { await navigator.share({files:[f], title:'GSRC ' + YEAR}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+shareBtn.addEventListener('click', async e => {
+  e.stopPropagation();
+  if (shareBtn.disabled) return;
+  try {
+    if (!shot || shot.key !== shotKey()) {
+      shareBtn.disabled = true; shareLbl.textContent = '만드는 중';
+      const ms = await loadMS();
+      const s = slides[si], card = s;   // 카드만 뜨면 겹친 카드와 스티커가 잘린다. 장 전체를 뜬다
+      const blob = await ms.domToBlob(card, {scale: 2, type: 'image/png',
+        backgroundColor: getComputedStyle(document.body).backgroundColor});
+      const tag = (s.dataset.sec || 'slide').replace(/[\\/:*?"<>|\s]+/g, '-');
+      shot = {key: shotKey(), file: new File([blob], `GSRC-${YEAR}-${String(si+1).padStart(2,'0')}-${tag}.png`, {type:'image/png'})};
+    }
+    await sendShot(shot.file);
+    shareReset();
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError' && shot) { shareBtn.classList.add('ready'); shareLbl.textContent = '눌러서 공유'; }
+    else if (err && err.name === 'AbortError') shareReset();
+    else { console.error(err); shareReset(); }
+  } finally { shareBtn.disabled = false; }
+});
 
 /* 주소 뒤에 #cal 을 붙이면 일정 탭, #ch 를 붙이면 챌린지 탭으로 바로 열린다 */
 load(location.hash.slice(1));
