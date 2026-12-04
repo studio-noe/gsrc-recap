@@ -269,6 +269,8 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   font-family:var(--disp);font-weight:600;letter-spacing:0;
   background:var(--on);color:var(--card);border-radius:var(--md-sys-shape-corner-full);padding:.08em .6em;
   font-size:max(11px,calc(var(--h) * .22))}
+/* 폰에서는 이름 옆 칩이 이름과 한 줄에 서도록 크기를 묶는다 */
+@media (max-width:560px){.nm u{font-size:min(max(10px,calc(var(--h) * .22)), 3.3vw);padding:.1em .55em;margin-left:.35em}}
 .tm{font-family:var(--disp);font-weight:600;line-height:1;white-space:nowrap;
   font-size:calc(var(--h) * .6)}
 /* 1위 한 줄만 알약 위에 올린다 */
