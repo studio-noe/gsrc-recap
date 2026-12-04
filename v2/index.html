@@ -497,9 +497,8 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   20%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(var(--r))}
   100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-260%) scale(.9) rotate(calc(var(--r) * 2))}}
 
-/* ── 우상단 공유. 지금 장을 이미지로 떠서 공유 시트로 보낸다(안 되면 내려받기) ── */
-.share{position:fixed;z-index:31;right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));
-  display:flex;align-items:center;gap:.4em;height:34px;padding:0 .95em 0 .8em;border-radius:var(--md-sys-shape-corner-full);
+/* ── 공유 (탭 오른쪽). 지금 장을 이미지로 떠서 공유 시트로 보낸다(안 되면 내려받기) ── */
+.share{flex:none;display:flex;align-items:center;gap:.4em;height:34px;padding:0 .95em 0 .8em;border-radius:var(--md-sys-shape-corner-full);
   font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap;background:#3a363d;color:#fff}
 .share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .share:disabled{opacity:.6;cursor:progress}
@@ -507,8 +506,10 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 @media (max-width:560px){.share{padding:0;width:34px;justify-content:center}.share b{display:none}}
 
 /* ── 위 탭. 시트 탭 하나가 덱 하나다 ── */
-.tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
-  top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:3px;padding:3px;
+/* 탭과 공유 버튼을 한 줄로 묶어 가운데에 둔다 */
+.topbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
+  top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:3px;padding:3px;
   border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-surface-container-high)}
 .tabs button{padding:.5em 1.15em;border-radius:var(--md-sys-shape-corner-full);
   font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap;
@@ -588,12 +589,14 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 
 <canvas id="boom"></canvas>
 <div class="bgz" id="bgz" aria-hidden="true"></div>
+<div class="topbar">
 <nav class="tabs" id="tabs" role="tablist" aria-label="덱">
   <button type="button" role="tab" data-k="hof">명예의 전당</button>
   <button type="button" role="tab" data-k="cal">일정</button>
   <button type="button" role="tab" data-k="ch">챌린지</button>
 </nav>
 <button type="button" class="share" id="share" aria-label="이 장을 이미지로 공유"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><b>공유</b></button>
+</div>
 <main class="stage" id="stage"></main>
 <div class="bar">
   <span id="pos"></span>
