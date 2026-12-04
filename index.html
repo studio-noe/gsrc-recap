@@ -223,7 +223,8 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 /* 일정 이름은 말줄임 없이 끝까지 보인다. 길면 두 줄로 내린다 */
 .rows.cnt.wide .nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.08}
 .nm{font-weight:900;letter-spacing:-.02em;line-height:1.1;font-size:calc(var(--h) * .48);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  white-space:normal;overflow:visible;overflow-wrap:break-word;min-width:0}
+/* 이름은 어떤 화면에서도 말줄임 없이 끝까지 보인다 */
 .nm small{display:block;font-weight:500;letter-spacing:0;color:var(--soft);
   font-size:max(11px,calc(var(--h) * .18));margin-top:.22em}
 .nm .sub3{display:inline-block;font-style:normal;font-family:var(--disp);font-weight:700;letter-spacing:.04em;
