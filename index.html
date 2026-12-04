@@ -170,6 +170,7 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   font-family:var(--disp);font-weight:500;color:var(--soft);
   font-size:clamp(9px,1.1vmin,13px);letter-spacing:.11em;line-height:1.7}
 .sub b{color:var(--on);font-weight:800}
+.sub{text-wrap:pretty}
 /* 꼭지 숫자 칸. 문장 아래에 크게 세운다 */
 .facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42%),1fr));
   gap:clamp(8px,1.4vmin,14px);margin:clamp(16px,3vmin,34px) 0 0;max-width:100%}
@@ -540,12 +541,15 @@ const rowsOf = (t) => t.uniq.map((e,i) => `
 /* Recap 식 한 문장 카드. 숫자는 문장 밖이 아니라 문장 안에 있어야 읽힌다 */
 /* 본문 속 숫자는 굵게 세우고, 핵심 숫자는 facts 로 따로 꺼내 큰 칸에 올린다.
    문장 안에만 두면 한 줄 설명에 묻혀 안 읽힌다 */
-const NUMRE = /(\d[\d,.:]*(?:\s?(?:명|건|번|회차|회|개|km|시간|일|월|만|%))?)/g;
+/* 숫자는 바로 붙은 말과, 띄어 쓴 다음 낱말까지 한 덩어리로 묶는다.
+   '2027 / 시즌에도' 처럼 숫자만 줄 끝에 매달리는 걸 막는다 */
+const NUMRE = /(\d[\d,.:]*(?:\s?(?:명|건|번|회차|회|개|km|시간|일|월|만|%))?)([^\s\d]*)(?:(\s)([^\s\d][^\s]*))?/g;
+const numWrap = (m,n,att,sp,nx) => `<span class="nw"><b>${n}</b>${att}${sp || ''}${nx || ''}</span>`;
 const fact = ([v,u,l],i) => `<div class="fact" style="--i:${i}"><b>${v}${u ? `<small>${u}</small>` : ''}</b><span>${l}</span></div>`;
 const say = (fig,tag,line,sub,cite,facts) => card(tag, `
      <span class="pill">FIG. ${fig} / ${tag}</span>
      <p class="line">${line}</p>
-     <p class="sub">${sub.replace(NUMRE, '<b>$1</b>')}</p>
+     <p class="sub">${sub.replace(NUMRE, numWrap)}</p>
      ${facts ? `<div class="facts">${facts.map(fact).join('')}</div>` : ''}
      <p class="cite">${cite}</p>`, 'say');
 const SRC = `출처 / GSRC 대회기록 아카이브 ${YEAR} 명예의 전당`;
@@ -757,7 +761,7 @@ const CAL = [
 
   say('06','송년회',
       `올해의 마지막 일정은 오늘, 송년회입니다.`,
-      `${fmt(SCHED.events)}번의 일정 끝에 오늘 이 자리에 모였습니다. ${YEAR+1} 시즌에도 함께 달려요.`,
+      `${fmt(SCHED.events)}번의 일정 끝에 오늘 이 자리에 모였습니다.<br>${YEAR+1} 시즌에도 함께 달려요.`,
       SRC2,
       [[fmt(SCHED.events),'개','올해의 일정'],[REG.n,'번','정기런'],[SCHED.hosts,'명','일정을 연 사람']])
 ];
