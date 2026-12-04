@@ -1119,7 +1119,7 @@ const CH = [
      <div class="body">${tally(DON_CNT, ([n,a,c]) => [c,'회',n,`누적 ${fmt(a)}원`,''], true)}</div>`),
 
   card('기부해 주신 분들', `
-     ${head('기부해 주신 분들', CH_DONORS.length ? `챌린지 기부에 함께해 주신 ${CH_DONORS.length}명입니다. 가나다순입니다.` : '기부자 명단은 집계 중입니다.', (CH_DONORS.length || CH_DONOR_N) + '명')}
+     ${head('기부해 주신 분들', CH_DONORS.length ? '챌린지 기부에 함께해주신 여러분들 감사합니다.' : '기부자 명단은 집계 중입니다.', (CH_DONORS.length || CH_DONOR_N) + '명')}
      <div class="body names">
        ${CH_DONORS.length
          ? `<div class="roll lg">${CH_DONORS.slice().sort(ko).map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>`
