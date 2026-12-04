@@ -100,6 +100,8 @@
 .slide.h5{--card:#2bd49b;--on:#0c2a21;--ghost:#a8ecd7}  /* 민트 */
 .slide.h6{--card:#ff8ab4;--on:#2a0f1c;--ghost:#ffc6da}  /* 핑크 */
 .slide.h7{--card:#ffc02e;--on:#17141b;--ghost:#ffe09a}  /* 표에 여덟째 색이 없어 옐로를 한 번 더 */
+/* 로고의 노란 점(#F9B200)은 옐로 카드에서 묻힌다. 거기서만 글자색으로 */
+.slide.h1 .lg-a,.slide.h7 .lg-a{fill:var(--on)}
 /* 선은 어두운 카드 26~28%, 밝은 카드 13~17%. 흐린 글자 56~76% (표의 규칙) */
 .slide.h2,.slide.h3,.slide.h4{--hair:color-mix(in srgb,var(--on) 27%,transparent);--soft:color-mix(in srgb,var(--on) 76%,transparent)}
 
@@ -976,12 +978,12 @@ const stage = document.getElementById('stage');
 /* 어느 장에 어느 색 롤을 쓸지. 옆 장과 겹치지 않게 짰다.
    SUB 3 가 primary 보라로 올라오고, 최고 기록은 inverse-surface 로 혼자 어둡다 */
 const DECKS = {
-  hof:{slides:HOF, hues:[2,1,5,7,6,4,0,5,6,1,2,0,3,7,5,4,6,0,2],
+  hof:{slides:HOF, hues:[3,1,5,7,6,4,0,5,6,1,2,0,3,7,5,4,6,0,2],
        stick:['\u{1F3C6}','\u{1F3C1}','\u{1F30F}','⏱️','\u{1F45F}','\u{1F525}',
               '\u{1F4AA}','⚡','\u{1F680}','\u{1F48E}','\u{1F451}','\u{1F501}',
               '\u{1F947}','\u{1F3BD}','\u{1F3C5}','\u{1F4E3}','\u{1F380}','\u{1F389}']},
   /* 일정 탭. 막대와 표가 들어가는 장은 밝은 롤로 둬야 막대가 읽힌다 */
-  cal:{slides:CAL, hues:[2,6,4,1,5,0,7,6,1,3,5,0,7,6,2],
+  cal:{slides:CAL, hues:[1,6,4,1,5,0,7,6,1,3,5,0,7,6,2],
        stick:['\u{1F5D3}\uFE0F','\u{1F3C3}','\u{1F525}','\u{1F4CA}','\u{1F4C8}','\u{1F45F}',
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
               '\u{1F3C1}','\u{1F389}']}
