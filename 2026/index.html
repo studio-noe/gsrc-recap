@@ -1275,11 +1275,11 @@ const CH = [
       [[CH_DONATE_TOTAL ? fmt(CH_DONATE_TOTAL) : '—','원','총 기부금'],[CH_DONOR_N || CH_DONORS.length || '—','명','기부 참여자'],[fmt(DON_AMT[0][1]),'원',`최다 기부 / ${DON_AMT[0][0]}`]]),
 
   card('기부 금액', `
-     ${head('가장 많이 기부한 크루원', '누적 기부 금액이 많은 순으로 정리했습니다. 같은 금액은 공동 순위로 표기했습니다.', 'TOP 3')}
+     ${head('가장 많이 기부한 크루원', '누적 기부 금액이 많은 순으로 정리했습니다. 같은 금액은 공동 순위로 표기했습니다.', DON_AMT.length + '명')}
      <div class="body">${tally(DON_AMT, ([n,a,c]) => [fmt(a),'원',n,`${c}회 기부`,''], true)}</div>`),
 
   card('기부 횟수', `
-     ${head('가장 자주 기부한 크루원', '기부 횟수가 많은 순으로 정리했습니다. 같은 횟수는 공동 순위로 표기했습니다.', 'TOP 3')}
+     ${head('가장 자주 기부한 크루원', '기부 횟수가 많은 순으로 정리했습니다. 같은 횟수는 공동 순위로 표기했습니다.', DON_CNT.length + '명')}
      <div class="body">${tally(DON_CNT, ([n,a,c]) => [c,'회',n,`누적 ${fmt(a)}원`,''], true)}</div>`),
 
   card('기부해 주신 분들', `
