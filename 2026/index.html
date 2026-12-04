@@ -566,6 +566,7 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 .seg:hover::before{background:var(--md-sys-color-outline)}
 .seg.now::before,.seg.now::after{height:8px;top:4px}
 #fs{flex:none}
+#fs[hidden]{display:none}
 #fs:hover{color:var(--ink)}
 /* 발표 중에는 건너뛰기 칸만 남기고 조작 버튼은 치운다 */
 :fullscreen .nav,:fullscreen #fs{display:none}
@@ -1527,11 +1528,16 @@ addEventListener('touchend', e => {
   if (Math.abs(d) > 50) (d < 0 ? next() : prev());
 }, {passive:true});
 
+/* 전체화면. 아이폰 사파리처럼 전체화면을 지원하지 않는 곳에서는 버튼을 숨긴다 */
+const fsBtn = document.getElementById('fs');
+const FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (!FS_OK) fsBtn.hidden = true;
 function toggleFs(){
-  const r = document.documentElement;
-  (document.fullscreenElement ? document.exitFullscreen() : r.requestFullscreen?.())?.catch(() => {});
+  const r = document.documentElement, d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen?.() || d.webkitExitFullscreen?.())?.catch?.(() => {});
+  else (r.requestFullscreen?.() || r.webkitRequestFullscreen?.())?.catch?.(() => {});
 }
-document.getElementById('fs').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
+fsBtn.addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
 
 /* 공유 : 지금 보이는 장(카드)을 PNG 로 떠서 공유 시트에 올린다. 공유 시트가 없으면 내려받는다.
    캡처 라이브러리는 처음 누를 때만 불러온다. iOS 는 캡처가 길어지면 탭 직후 권한이 풀려
