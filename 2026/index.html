@@ -1218,8 +1218,9 @@ const CH_DONATE_TOTAL = 274255; // 총 기부금(원). NOE 2026-12-04
 const CH_DONOR_N = CH_DONATE.length;   // 기부해 주신 분 수. 33명 중 기타 1명(274원)은 제외 (NOE 2026-12-04)
 const CH_DONORS = CH_DONATE.map(d => d[0]);   // 기부해 주신 분들. 가나다순으로 정렬해 보여준다
 /* 3위와 같은 값이면 함께 올린다 */
-const top3 = (list, key) => { const s = list.slice().sort((a,b) => key(b) - key(a)); const cut = key(s[Math.min(2, s.length-1)]); return s.filter(x => key(x) >= cut); };
-const DON_AMT = top3(CH_DONATE, x => x[1]), DON_CNT = top3(CH_DONATE, x => x[2]);
+/* 위에서 n 번째 값까지 자른다. 그 값과 같은 공동 순위는 다 넣는다 */
+const topN = (list, key, n) => { const s = list.slice().sort((a,b) => key(b) - key(a)); const cut = key(s[Math.min(n-1, s.length-1)]); return s.filter(x => key(x) >= cut); };
+const DON_AMT = topN(CH_DONATE, x => x[1], 5), DON_CNT = topN(CH_DONATE, x => x[2], 3);
 const TBD = '<b class="tbd">집계 중</b>입니다';
 const pct = (a,b) => Math.round(a/b*100);
 
