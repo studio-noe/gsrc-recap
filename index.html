@@ -312,6 +312,72 @@ h1{margin:0;font-family:var(--body);font-weight:900;
 .slide.on .col i{animation:upbar .7s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i) * 45ms)}
 @keyframes upbar{from{transform:scaleY(0)}}
 
+/* ── 마지막 장 ── */
+.finale .ticket{overflow:hidden}
+.finale .sticker{display:none}
+.finale .face{justify-content:center;align-items:center;text-align:center;padding-bottom:clamp(40px,7vmin,80px);cursor:pointer}
+.finale{--px:0;--py:0}
+.fz,.fe{position:absolute;inset:0;pointer-events:none}
+.fs{position:absolute;overflow:visible;
+  transform:translate(calc(var(--px) * var(--k) * 1px), calc(var(--py) * var(--k) * 1px));
+  transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.fs path{transform-origin:50px 50px;animation:spin var(--t,30s) linear infinite}
+.f1{--k:-26;--t:40s;width:clamp(170px,34vmin,380px);height:clamp(170px,34vmin,380px);left:-6%;top:-12%;
+  fill:var(--md-sys-color-primary-container);opacity:.9}
+.f2{--k:34;--t:26s;width:clamp(110px,20vmin,220px);height:clamp(110px,20vmin,220px);right:4%;top:6%;
+  fill:var(--md-sys-color-tertiary-container)}
+.f3{--k:-18;--t:34s;width:clamp(150px,28vmin,320px);height:clamp(150px,28vmin,320px);right:-8%;bottom:-6%;
+  fill:var(--md-sys-color-secondary-container);opacity:.9}
+.f4{--k:22;--t:48s;width:clamp(70px,12vmin,140px);height:clamp(70px,12vmin,140px);left:10%;bottom:16%;
+  fill:var(--md-sys-color-tertiary)}
+.f5{--k:-40;--t:22s;width:clamp(60px,10vmin,120px);height:clamp(60px,10vmin,120px);left:42%;top:-4%;
+  fill:color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent)}
+.f6{--k:30;--t:38s;width:clamp(80px,14vmin,160px);height:clamp(80px,14vmin,160px);right:24%;bottom:8%;
+  fill:color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent)}
+.f6 path,.f2 path{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide.on .fs{animation:grow .8s cubic-bezier(.2,.9,.3,1.06) backwards;animation-delay:calc(.05s * var(--k) / 10 + .3s)}
+
+.fe span{position:absolute;line-height:1;font-size:clamp(26px,5.2vmin,58px);
+  filter:drop-shadow(0 8px 12px color-mix(in srgb, var(--md-sys-color-shadow) 28%, transparent));
+  animation:bob var(--d,3.4s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.37s)}
+.slide.on .fe span{animation:pop3 .6s cubic-bezier(.2,1.5,.4,1) backwards, bob 3.4s ease-in-out infinite alternate;
+  animation-delay:calc(.5s + var(--i) * 70ms), calc(var(--i) * -.37s)}
+@keyframes bob{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(10px) rotate(9deg)}}
+.fe span:nth-child(1){left:7%;top:12%}   .fe span:nth-child(2){left:22%;top:70%}
+.fe span:nth-child(3){left:84%;top:18%}  .fe span:nth-child(4){left:70%;top:66%}
+.fe span:nth-child(5){left:15%;top:42%}  .fe span:nth-child(6){left:88%;top:48%}
+.fe span:nth-child(7){left:34%;top:9%}   .fe span:nth-child(8){left:58%;top:78%}
+.fe span:nth-child(9){left:64%;top:7%}   .fe span:nth-child(10){left:4%;top:78%}
+.fe span:nth-child(11){left:46%;top:84%} .fe span:nth-child(12){left:92%;top:80%}
+
+.fin-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.fin-c .pill{align-self:center}
+.fin-k{margin:0;font-weight:700;color:var(--soft);font-size:clamp(14px,2.4vmin,26px)}
+.fin-h{margin:clamp(8px,1.6vmin,18px) 0 0;font-size:clamp(40px,min(9.4vmin,12vw),118px);line-height:1.06;letter-spacing:-.04em}
+.fin-y{display:block;font-size:.8em;margin-bottom:.12em}
+.fin-y .big{vertical-align:0}
+.slide.on .fin-k{animation:rise .55s .15s cubic-bezier(.2,.8,.3,1) backwards}
+.slide.on .fin-h{animation:land2 .8s .3s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes land2{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+.fin-tap{margin-top:clamp(14px,2.6vmin,30px);padding:.5em 1.2em;border-radius:var(--md-sys-shape-corner-full);
+  background:color-mix(in srgb, var(--on) 14%, transparent);font-weight:700;font-size:clamp(11px,1.6vmin,17px);
+  animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+
+.marq{position:absolute;z-index:2;left:-6%;right:-6%;bottom:clamp(14px,3vmin,34px);overflow:hidden;
+  padding:.55em 0;background:var(--on);color:var(--card);transform:rotate(-2deg)}
+.marq div{display:inline-block;white-space:nowrap;font-family:var(--disp);font-weight:700;letter-spacing:.12em;
+  font-size:clamp(11px,1.7vmin,18px);animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* 누르면 그 자리에서 솟는 이모지 */
+.popm{position:fixed;z-index:45;pointer-events:none;line-height:1;font-size:clamp(30px,6vmin,56px);
+  transform:translate(-50%,-50%);animation:popm 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes popm{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  20%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(var(--r))}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-260%) scale(.9) rotate(calc(var(--r) * 2))}}
+
 /* ── 위 탭. 시트 탭 하나가 덱 하나다 ── */
 .tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
   top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:3px;padding:3px;
@@ -445,7 +511,7 @@ const CHEER = [
 const VOLUNTEER = 6;
 
 /* 올해 개인기록 시트에 한 줄이라도 남긴 모든 이름. 명전도 응요도 여기서 갈라진다 */
-const CREW = ['강나그네','강태연','구현우','김다년','김대훈','김동찬','김명언','김민주','김민호','김병채',
+const CREW = ['강성원','강태연','구현우','김다년','김대훈','김동찬','김명언','김민주','김민호','김병채',
   '김보근','김영식','김지민','김지혜','김창위','김혜미','김희정','남기석','박근아','박수현',
   '박창균','박해정','변슬기','서성훈','서형관','손태민','송수현','안지은','양수민','양진아',
   '오성훈','오수호','유민수','유지호','유혜은','윤영재','윤원일','윤홍찬','이동욱','이성희','이시안',
@@ -561,6 +627,27 @@ const say = (fig,tag,line,sub,cite,facts) => card(tag, `
      ${facts ? `<div class="facts">${facts.map(fact).join('')}</div>` : ''}
      <p class="cite">${cite}</p>`, 'say');
 const SRC = `출처 / GSRC 대회기록 아카이브 ${YEAR} 명예의 전당`;
+
+/* ── 마지막 장. 두 덱이 같은 장으로 끝난다 ──
+   도형은 셰이프 라이브러리에서 여섯 개를 꺼내 겹쳐 깔고, 이모지는 그 위를 떠다닌다.
+   포인터를 움직이면 도형이 깊이별로 다르게 따라오고, 누르면 그 자리에서 이모지와 폭죽이 터진다 */
+const FIN_SHAPES = [
+  [flower(8,30,52), 'f1'], [star(12,50,33), 'f2'], [flower(4,24,54), 'f3'],
+  [poly(6,46,-Math.PI/2), 'f4'], [flower(12,38,50), 'f5'], [poly(3,48,-Math.PI/2), 'f6']];
+const FIN_EMOJI = ['\u{1F3C3}‍♀️','\u{1F45F}','\u{1F3C5}','\u{1F389}','✨','\u{1F525}',
+                   '\u{1F49C}','\u{1F3C1}','\u{1F38A}','\u{1F3C3}','\u{1F31F}','\u{1F942}'];
+const finale = () => card('SEE YOU', `
+     <div class="fz" aria-hidden="true">${FIN_SHAPES.map(([d,c]) =>
+       `<svg class="fs ${c}" viewBox="0 0 100 100"><path d="${d}"/></svg>`).join('')}</div>
+     <div class="fe" aria-hidden="true">${FIN_EMOJI.map((e,i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
+     <div class="fin-c">
+       <span class="pill">GSRC / SEE YOU IN ${YEAR+1}</span>
+       <p class="fin-k">${YEAR} 시즌, 고맙습니다.</p>
+       <h1 class="fin-h"><span class="fin-y">${chips(YEAR+1)}</span>시즌에도<br>함께 달려요.</h1>
+       <span class="fin-tap">화면을 눌러 보세요 \u{1F446}</span>
+     </div>
+     <div class="marq" aria-hidden="true"><div>${('GSRC ✦ THANK YOU ✦ SEE YOU IN ' + (YEAR+1) + ' ✦ 함께 달려요 ✦ ').repeat(4)}</div></div>`,
+  'finale');
 const KNUM = ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
 const kno = (n) => KNUM[n] || n;
 const num = (n,u='') => `<span class="nw"><b data-to="${n}">${chips(0)}</b>${u}</span>`;
@@ -653,8 +740,9 @@ const HOF = [
        <div class="roll">${racers.map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>
        <p class="also">응원으로 함께한 ${cheerNames.length}명</p>
        <div class="roll">${cheerNames.map((n,i) => `<b style="animation-delay:${(racers.length+i)*32}ms">${n}</b>`).join('')}</div>
-       <p class="fin">${YEAR+1} 시즌에도 함께 달려요.</p>
-     </div>`)
+     </div>`),
+
+  finale()
 ];
 
 /* ── 일정 탭 ──
@@ -769,28 +857,30 @@ const CAL = [
 
   say('06','송년회',
       `올해의 마지막 일정은 오늘, 송년회입니다.`,
-      `${fmt(SCHED.events)}번의 일정 끝에 오늘 이 자리에 모였습니다.<br>${YEAR+1} 시즌에도 함께 달려요.`,
+      `${fmt(SCHED.events)}번의 일정 끝에 오늘 이 자리에 모였습니다.`,
       SRC2,
-      [[fmt(SCHED.events),'개','올해의 일정'],[REG.n,'번','정기런'],[SCHED.hosts,'명','일정을 연 사람']])
+      [[fmt(SCHED.events),'개','올해의 일정'],[REG.n,'번','정기런'],[SCHED.hosts,'명','일정을 연 사람']]),
+
+  finale()
 ];
 
 const stage = document.getElementById('stage');
 /* 어느 장에 어느 색 롤을 쓸지. 옆 장과 겹치지 않게 짰다.
    SUB 3 가 primary 보라로 올라오고, 최고 기록은 inverse-surface 로 혼자 어둡다 */
 const DECKS = {
-  hof:{slides:HOF, hues:[1,2,5,7,6,4,0,5,6,1,2,0,3,4,6,0],
+  hof:{slides:HOF, hues:[1,2,5,7,6,4,0,5,6,1,2,0,3,4,6,0,2],
        stick:['\u{1F3C6}','\u{1F3C1}','\u{1F30F}','⏱️','\u{1F45F}','\u{1F525}',
               '\u{1F4AA}','⚡','\u{1F680}','\u{1F48E}','\u{1F451}','\u{1F501}',
               '\u{1F947}','\u{1F4E3}','\u{1F380}','\u{1F389}']},
   /* 일정 탭. 막대와 표가 들어가는 장은 밝은 롤로 둬야 막대가 읽힌다 */
-  cal:{slides:CAL, hues:[6,2,4,1,5,0,7,6,1,3,5,0,2,6],
+  cal:{slides:CAL, hues:[6,2,4,1,5,0,7,6,1,3,5,0,7,6,2],
        stick:['\u{1F5D3}\uFE0F','\u{1F3C3}','\u{1F525}','\u{1F4CA}','\u{1F4C8}','\u{1F45F}',
               '\u{1F305}','\u{1F4CD}','\u{1F4E3}','\u{1F501}','\u{1F947}','\u{1F64C}',
               '\u{1F3C1}','\u{1F389}']}
 };
 const track = document.getElementById('track');
 const tabs = [...document.querySelectorAll('#tabs button')];
-let slides = [], items = [], segs = [], si = 0, step = 0;
+let slides = [], items = [], segs = [], si = 0, step = 0, arrived = null;
 
 /* 탭을 바꾸면 무대와 아래 막대를 통째로 다시 짓는다 */
 function load(k){
@@ -845,6 +935,9 @@ function show(fire){
   document.getElementById('next').disabled = si === slides.length-1 && step === items[si].length;
   document.getElementById('pos').textContent = String(si+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
   countUp(slides[si]);   // 숫자 슬라이드가 둘이라 현재 장만 보고 올린다
+  /* 마지막 장에 들어오는 순간 한 번 터진다 */
+  if (slides[si].classList.contains('finale') && arrived !== slides[si]) setTimeout(burst, 450);
+  arrived = slides[si];
   fitNames(slides[si]);
 }
 function next(){
@@ -925,7 +1018,33 @@ addEventListener('keydown', e => {
 });
 document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
 document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); next(); });
-stage.addEventListener('click', e => (e.clientX < innerWidth*.25 ? prev() : next()));
+stage.addEventListener('click', e => {
+  if (e.clientX < innerWidth*.25) return prev();
+  /* 마지막 장에서는 넘길 곳이 없다. 누른 자리에서 이모지가 솟고 폭죽이 터진다 */
+  if (slides[si].classList.contains('finale')) return popAt(e.clientX, e.clientY);
+  next();
+});
+function popAt(x, y){
+  for (let i = 0; i < 5; i++){
+    const m = document.createElement('span');
+    m.className = 'popm';
+    m.textContent = FIN_EMOJI[Math.floor(Math.random()*FIN_EMOJI.length)];
+    m.style.left = x + 'px'; m.style.top = y + 'px';
+    m.style.setProperty('--dx', ((Math.random()-.5)*220) + 'px');
+    m.style.setProperty('--r', ((Math.random()-.5)*60) + 'deg');
+    m.style.animationDelay = (i*70) + 'ms';
+    document.body.append(m);
+    setTimeout(() => m.remove(), 1400 + i*70);
+  }
+  burst();
+}
+/* 포인터를 따라 도형이 깊이별로 움직인다. 폰은 기울기 대신 손가락 위치를 따른다 */
+addEventListener('pointermove', e => {
+  const f = slides[si] && slides[si].classList.contains('finale') && slides[si];
+  if (!f) return;
+  f.style.setProperty('--px', ((e.clientX/innerWidth) - .5).toFixed(3));
+  f.style.setProperty('--py', ((e.clientY/innerHeight) - .5).toFixed(3));
+});
 let tx = 0;
 addEventListener('touchstart', e => tx = e.changedTouches[0].clientX, {passive:true});
 addEventListener('touchend', e => {
