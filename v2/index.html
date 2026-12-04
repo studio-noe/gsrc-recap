@@ -1161,19 +1161,13 @@ function go(i, full){
   show(false);
 }
 
-/* 폭죽은 그 줄이 다 올라오고 숫자 릴까지 멈춘 뒤에 터진다. 나오기 전의 빈 카드에서 터지면 안 된다.
-   기다리는 시간은 그 줄의 전환 시간과 안에 든 릴의 (지연 + 길이) 중 가장 긴 값 */
+/* 폭죽은 그 줄이 화면에 뜨자마자 터진다. 나오기 전의 빈 카드에서 터지면 안 되니
+   글자가 거의 다 떠오르는 0.25초만 기다린다. 그 사이 다른 장으로 넘기면 안 터진다 */
 let boomT = 0;
 function boomAfter(it){
   clearTimeout(boomT);
-  const sec = v => Math.max(0, ...String(v).split(',').map(x => (parseFloat(x) || 0) * (/ms/.test(x) ? .001 : 1)));
-  const cs = getComputedStyle(it);
-  let wait = Math.max(.5, sec(cs.transitionDuration) + sec(cs.transitionDelay));
-  it.querySelectorAll('.sl').forEach(r => {
-    wait = Math.max(wait, sec(r.style.getPropertyValue('--dl')) + sec(r.style.getPropertyValue('--t')) + .05);
-  });
   const s = slides[si];
-  boomT = setTimeout(() => { if (slides[si] === s && it.classList.contains('in')) burst(); }, wait*1000 + 80);
+  boomT = setTimeout(() => { if (slides[si] === s && it.classList.contains('in')) burst(); }, 250);
 }
 
 function show(fire){
