@@ -316,6 +316,7 @@ h1{margin:0;font-family:var(--body);font-weight:900;
   padding-top:clamp(6px,1.4vmin,16px);border-bottom:2px solid var(--hair)}
 .col{flex:1 1 0;min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center}
 .col .bw{height:100%;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col .cv small{font-size:.72em;margin-left:.06em;font-weight:500}
 .col .cv{font-family:var(--disp);font-weight:600;color:var(--soft);white-space:nowrap;
   font-size:clamp(9px,1.6vmin,19px);margin-bottom:.3em}
 .col i{display:block;width:min(100%,68px);min-height:4px;height:calc(var(--v) * (100% - 1.9em));
@@ -420,7 +421,8 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
   font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap;
   color:var(--md-sys-color-on-surface-variant)}
 .tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+/* 활성 탭은 진한 회색. 카드 색과 다투지 않게 */
+.tabs button[aria-selected="true"]{background:#3a363d;color:#fff}
 
 /* ── 아래 바 ── */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:11px;
@@ -450,6 +452,8 @@ span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inhe
 :fullscreen .nav,:fullscreen #fs{display:none}
 
 @media (max-width:560px){
+  /* 폰에서는 막대 숫자 뒤 단위를 뗀다. 막대 9개면 이웃 숫자와 붙는다 */
+  .col .cv small{display:none}
   .row{grid-template-columns:clamp(24px,6vmin,38px) 1fr auto}
   .nm small{display:none}
   .nm .sub3,.row.one .nm .sub3{font-size:min(calc(var(--h) * .2), 3.2vw);letter-spacing:.02em}
@@ -854,11 +858,11 @@ const fmt = (n) => n.toLocaleString('ko-KR');
 const avg = (a,b) => (a/b).toFixed(1);
 
 /* 세로 막대. 가장 큰 막대 하나만 진하게 칠한다 */
-const cols = (data) => {
+const cols = (data, unit = '') => {
   const max = Math.max(...data.map(d => d[1]));
   return `<div class="cols">${data.map(([lab,v],i) => `
     <div class="col ${v === max ? 'top' : ''}" style="--v:${v/max};--i:${i}">
-      <div class="bw"><span class="cv">${fmt(v)}</span><i></i></div>
+      <div class="bw"><span class="cv">${fmt(v)}${unit ? `<small>${unit}</small>` : ''}</span><i></i></div>
       <span class="cl">${lab}</span>
     </div>`).join('')}</div>`;
 };
@@ -962,12 +966,12 @@ const CH_TOP = [['정현호',962.4,9,9],['김영식',920.4,9,9],['이재형',765
                 ['김명언',756.5,5,4],['박창균',660.6,5,5],['하희연',574.3,8,8]];   // [이름, 누적 km, 참가, 성공]
 const CH_RATE = [['오수호',8,96,50],['김명언',6,212.62,125],['최재은',5,46.15,30],
                  ['김지혜',4,76.62,50],['임소연',4,96.99,65]];                     // [이름, 월, km, 목표]
-const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전부'],['정현호',9,'3월부터 11월까지 전부'],
-                    ['하희연',8,'7월만 빼고 전부'],['박창균',5,'5 · 7 · 8 · 9 · 10월'],
-                    ['임소연',4,'3 · 4 · 8 · 11월'],['전민재',3,'3 · 8 · 11월'],
-                    ['남기석',3,'5 · 6 · 8월'],['양수민',3,'7 · 8 · 9월']];        // [이름, 참가=성공, 회차]
+const CH_PERFECT = [['김영식',9,'3월부터 11월까지 전 회차'],['정현호',9,'3월부터 11월까지 전 회차'],
+                    ['하희연',8,'7월을 제외한 모든 회차'],['박창균',5,'5·7·8·9·10월'],
+                    ['임소연',4,'3·4·8·11월'],['전민재',3,'3·8·11월'],
+                    ['남기석',3,'5·6·8월'],['양수민',3,'7·8·9월']];        // [이름, 참가=성공, 회차]
 const CH_ALL9 = ['김영식','정현호','이재형'];
-const SRC3 = `출처 / GSRC 누적거리 챌린지 ${YEAR} / 3월 ~ 11월 9회차`;
+const SRC3 = `출처 / GSRC 누적거리 챌린지 ${YEAR} / 3월~11월, 총 9회차`;
 /* 챌린지 기부. NOE 가 보낸 기부 표(data/challenge-donation.csv)에서 옮겼다. 금액 내림차순.
    표 캡처가 박창균 줄에서 잘려 있어 그 아래 사람은 아직 없다 */
 const CH_DONATE = [['한태호',41070,3],['김다년',35705,3],['전희경',25395,2],['양수민',25395,2],['이성윤',21420,1],
@@ -989,52 +993,52 @@ const CH = [
      <span class="pill">GSRC / ${YEAR} CHALLENGE</span>
      ${chips(YEAR)}
      <h1>누적거리<br>챌린지</h1>
-     <p class="lede">2주씩 아홉 번, <b>지난달의 나</b>를 넘어선 기록을 모았습니다.</p>`, 'cover'),
+     <p class="lede">2주씩 아홉 번, 지난 기록을 넘어서는 도전을 이어갔습니다.</p>`, 'cover'),
 
   say('01','챌린지 거리',
-      `${CH_MON.length}번의 챌린지로 ${num(Math.round(CH_KM),'km')}를 달렸습니다.`,
-      `3월부터 11월까지 2주씩 열린 누적거리 챌린지에서 달린 거리를 모두 더했습니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
+      `${CH_MON.length}번의 챌린지에서 총 ${num(Math.round(CH_KM),'km')}를 달렸습니다.`,
+      `3월부터 11월까지, 2주씩 진행한 누적거리 챌린지의 총거리입니다. 서울과 부산을 약 ${Math.floor(CH_KM/(SEOUL_BUSAN*2))}번 왕복할 수 있는 거리입니다.`,
       SRC3,
       [[CH_MON.length,'회','챌린지'],[CH_PPL,'명','참가한 크루원'],[CH_TRY,'번','도전']]),
 
   say('02','달성',
-      `${CH_PPL}명이 ${CH_TRY}번 도전했고, ${num(CH_WIN,'번')} 끝까지 갔습니다.`,
-      `성공률은 ${pct(CH_WIN,CH_TRY)}%입니다. 목표에 닿지 못한 ${CH_TRY-CH_WIN}번의 벌금 ${fmt(CH_FINE/10000)}만 원은 성공한 크루원들에게 배당으로 돌아갔습니다.`,
-      SRC3 + ' / 성공은 누적거리가 목표거리 이상인 회차',
+      `${CH_PPL}명이 ${CH_TRY}번 도전해, 그중 ${num(CH_WIN,'번')} 목표를 달성했습니다.`,
+      `성공률은 ${pct(CH_WIN,CH_TRY)}%입니다. 목표에 도달하지 못한 ${CH_TRY-CH_WIN}번의 벌금으로 총 ${fmt(CH_FINE/10000)}만 원이 모였고, 이 금액은 성공한 크루원들에게 배당으로 돌아갔습니다.`,
+      SRC3 + ' / 성공 기준 / 해당 회차의 누적거리가 목표 거리 이상인 경우',
       [[pct(CH_WIN,CH_TRY),'%','성공률'],[fmt(CH_FINE/10000),'만 원','모인 벌금'],[fmt(CH_BONUS[1]),'원',`최고 1인 배당 / ${CH_BONUS[0]}월`]]),
 
   card('회차별', `
-     ${head('회차별 누적거리', `8월에 ${fmt(Math.round(CH_MON[5][1]))}km로 가장 많이 달렸습니다. 성공률이 가장 낮았던 회차는 10월(${pct(CH_MON[7][3],CH_MON[7][2])}%)입니다.`, '총 ' + fmt(Math.round(CH_KM)) + 'km')}
-     <div class="body">${cols(CH_MON.map(([m,km]) => [m + '월', Math.round(km)]))}</div>`),
+     ${head('회차별 누적 거리', `8월에 ${fmt(Math.round(CH_MON[5][1]))}km로 가장 많은 거리를 달렸습니다. 성공률이 가장 낮았던 회차는 10월로, ${pct(CH_MON[7][3],CH_MON[7][2])}%를 기록했습니다.`, '총 ' + fmt(Math.round(CH_KM)) + 'km')}
+     <div class="body">${cols(CH_MON.map(([m,km]) => [m + '월', Math.round(km)]), 'km')}</div>`),
 
   card('챌린지 누적', `
-     ${head('챌린지로 가장 많이 달린 크루원', '아홉 번의 챌린지에서 달린 거리를 사람별로 더했습니다.', 'TOP ' + CH_TOP.length)}
-     <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',n,`${p}회 참가 / ${w}회 성공`,''], true)}</div>`),
+     ${head('챌린지 누적 거리가 가장 긴 크루원', '아홉 번의 챌린지에서 각 크루원이 달린 거리를 모두 합산했습니다.', 'TOP ' + CH_TOP.length)}
+     <div class="body">${tally(CH_TOP, ([n,km,p,w]) => [fmt(Math.round(km)),'km',n,`${p}회 참가 · ${w}회 성공`,''], true)}</div>`),
 
   card('최고 달성률', `
-     ${head('목표를 가장 크게 넘긴 2주', '한 회차 동안 목표거리 대비 가장 많이 달린 다섯 번입니다.', 'TOP ' + CH_RATE.length)}
-     <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',n,`${m}월 / ${km}km · 목표 ${g}km`,''], true)}</div>`),
+     ${head('목표를 가장 크게 넘어선 기록', '한 회차에서 목표 거리 대비 가장 높은 달성률을 기록한 다섯 명입니다.', 'TOP ' + CH_RATE.length)}
+     <div class="body">${tally(CH_RATE, ([n,m,km,g]) => [pct(km,g),'%',n,`${m}월 · ${km}km · 목표 ${g}km`,''], true)}</div>`),
 
   card('무패', `
-     ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모두 성공한 크루원입니다. 아홉 번 모두 참가한 개근은 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
+     ${head('한 번도 실패하지 않은 사람들', `3회 이상 참가해 모든 회차에서 목표를 달성한 크루원입니다. 아홉 번 모두 참가한 개근자는 ${CH_ALL9.join(', ')}입니다.`, CH_PERFECT.length + '명')}
      <div class="body">${tally(CH_PERFECT, ([n,c,ms]) => [c,'회',n,ms,''], true)}</div>`),
 
   say('03','챌린지 기부',
-      CH_DONATE_TOTAL ? `챌린지에서 모인 ${num(CH_DONATE_TOTAL,'원')}이 기부되었습니다.` : `챌린지에서 모인 기부금은 ${TBD}.`,
-      `돌려받을 참가비와 배당금을 그대로 기부한 크루원들이 있었습니다. 가장 많이 기부한 사람은 ${DON_AMT[0][0]}(${fmt(DON_AMT[0][1])}원), 가장 자주 기부한 사람은 ${DON_CNT[0][0]}(${DON_CNT[0][2]}회)입니다.`,
+      CH_DONATE_TOTAL ? `챌린지에서 모인 기부금은 총 ${num(CH_DONATE_TOTAL,'원')}입니다.` : `챌린지에서 모인 기부금은 현재 ${TBD}.`,
+      `돌려받을 참가비와 배당금을 그대로 기부한 크루원들도 있었습니다. 가장 많은 금액을 기부한 사람은 ${DON_AMT[0][0]}(${fmt(DON_AMT[0][1])}원), 가장 자주 기부한 사람은 ${DON_CNT[0][0]}(${DON_CNT[0][2]}회)입니다.`,
       SRC3 + ' / 챌린지 기부 기록',
-      [[CH_DONOR_N || CH_DONORS.length || '—','명','기부해 주신 분'],[CH_DONATE_TOTAL && CH_DONOR_N ? fmt(Math.round(CH_DONATE_TOTAL/CH_DONOR_N)) : '—','원','1인 평균 기부'],[fmt(DON_AMT[0][1]),'원',`최고 기부 / ${DON_AMT[0][0]}`]]),
+      [[CH_DONATE_TOTAL ? fmt(CH_DONATE_TOTAL) : '—','원','총 기부금'],[CH_DONOR_N || CH_DONORS.length || '—','명','기부 참여자'],[fmt(DON_AMT[0][1]),'원',`최고 기부 금액 / ${DON_AMT[0][0]}`]]),
 
   card('기부 금액', `
-     ${head('가장 많이 기부한 크루원', `챌린지 기부 금액 순입니다.${DON_AMT.length > 3 ? ' 같은 금액은 함께 올렸습니다.' : ''}`, 'TOP 3')}
+     ${head('가장 많이 기부한 크루원', '누적 기부 금액이 많은 순으로 정리했습니다. 같은 금액은 공동 순위로 표기했습니다.', 'TOP 3')}
      <div class="body">${tally(DON_AMT, ([n,a,c]) => [fmt(a),'원',n,`${c}회 기부`,''], true)}</div>`),
 
   card('기부 횟수', `
-     ${head('가장 자주 기부한 크루원', `챌린지 기부 횟수 순입니다.${DON_CNT.length > 3 ? ' 같은 횟수는 함께 올렸습니다.' : ''}`, 'TOP 3')}
+     ${head('가장 자주 기부한 크루원', '기부 횟수가 많은 순으로 정리했습니다. 같은 횟수는 공동 순위로 표기했습니다.', 'TOP 3')}
      <div class="body">${tally(DON_CNT, ([n,a,c]) => [c,'회',n,`누적 ${fmt(a)}원`,''], true)}</div>`),
 
   card('기부해 주신 분들', `
-     ${head('기부해 주신 분들', CH_DONORS.length ? `챌린지 기부에 함께해 주신 ${CH_DONORS.length}명입니다. 가나다순입니다.` : `챌린지 기부에 함께해 주신 ${CH_DONOR_N}명입니다. 명단은 정리 중입니다.`, (CH_DONORS.length || CH_DONOR_N) + '명')}
+     ${head('기부해 주신 분들', CH_DONORS.length ? `챌린지 기부에 함께해 주신 ${CH_DONORS.length}명입니다. 가나다순입니다.` : '기부자 명단은 집계 중입니다.', (CH_DONORS.length || CH_DONOR_N) + '명')}
      <div class="body names">
        ${CH_DONORS.length
          ? `<div class="roll">${CH_DONORS.slice().sort(ko).map((n,i) => `<b style="animation-delay:${i*32}ms">${n}</b>`).join('')}</div>`
