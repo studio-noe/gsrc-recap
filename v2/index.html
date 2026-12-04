@@ -100,6 +100,15 @@
 .slide.h5{--card:#2bd49b;--on:#0c2a21;--ghost:#a8ecd7}  /* 민트 */
 .slide.h6{--card:#ff8ab4;--on:#2a0f1c;--ghost:#ffc6da}  /* 핑크 */
 .slide.h7{--card:#ffc02e;--on:#17141b;--ghost:#ffe09a}  /* 표에 여덟째 색이 없어 옐로를 한 번 더 */
+/* 포인트 면(숫자 칸, 1위 줄, 장식 도형)은 글자색을 덮어 칙칙해지지 않게
+   카드 색에서 채도를 끌어올린 같은 계열 색으로 칠한다 */
+/* 상대 색 문법을 모르는 옛 브라우저는 원래의 글자색 덮개를 그대로 쓴다 */
+@supports (color: oklch(from red l c h)){
+.slide{--pop:oklch(from var(--card) calc(l - .07) calc(c * 1.45 + .03) h)}
+.slide.h0{--pop:#ffd6ca}
+.slide .fact,.slide .row.one,.slide .fin-tap{background:var(--pop)}
+.slide{--deco:var(--pop)}
+}
 /* 로고의 노란 점(#F9B200)은 옐로 카드에서 묻힌다. 거기서만 글자색으로 */
 .slide.h1 .lg-a,.slide.h7 .lg-a{fill:var(--on)}
 /* 선은 어두운 카드 26~28%, 밝은 카드 13~17%. 흐린 글자 56~76% (표의 규칙) */
